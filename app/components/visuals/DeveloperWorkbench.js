@@ -1,0 +1,98 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
+export function DeveloperWorkbench() {
+  const host = useRef(null);
+
+  useEffect(() => {
+    const element = host.current;
+    if (!element) return;
+    let dispose = () => {};
+    let cancelled = false;
+    import("./workbench-scene")
+      .then(({ createWorkbench }) => {
+        if (cancelled) return;
+        dispose = createWorkbench(element);
+      })
+      .catch(() => {
+        // The static workbench remains visible if WebGL or its chunk is unavailable.
+      });
+    return () => {
+      cancelled = true;
+      dispose();
+    };
+  }, []);
+
+  return (
+    <div
+      className="workbench"
+      aria-label="Animated block-built developer desk with a computer, servers, and a programmer"
+    >
+      <div className="workbench-label">
+        <span className="status-dot" />
+        <span>Built one block at a time.</span>
+        <span aria-hidden="true"></span>
+      </div>
+      <div
+        className="workbench-stage"
+        ref={host}
+        tabIndex={0}
+        aria-label="Block-built developer desk. Hover, focus, or tap to rebuild."
+      >
+        <svg
+          className="workbench-fallback"
+          viewBox="0 0 600 420"
+          role="img"
+          aria-label="Developer workbench illustration"
+        >
+          <path
+            d="M80 300L300 390L540 280L320 190Z"
+            fill="#e1e8e5"
+            stroke="#c1cdc6"
+          />
+          <path
+            d="M130 200L350 280L480 210L260 135Z"
+            fill="#e9ddbd"
+            stroke="#bdad88"
+          />
+          <path
+            d="M140 206V305M345 280V370M470 216V311"
+            stroke="#596b63"
+            strokeWidth="14"
+          />
+          <path
+            d="M240 115L360 155V244L240 201Z"
+            fill="#15221c"
+            stroke="#5b7666"
+            strokeWidth="7"
+          />
+          <path
+            d="M257 143L336 169M257 162L318 181M257 181L330 207"
+            stroke="#56c78a"
+            strokeWidth="5"
+          />
+          <path
+            d="M380 133L441 156V216L380 194Z"
+            fill="#33483c"
+            stroke="#6e8a79"
+            strokeWidth="4"
+          />
+          <path
+            d="M392 158L427 171M392 175L427 188"
+            stroke="#55c589"
+            strokeWidth="5"
+          />
+          <circle cx="215" cy="250" r="24" fill="#d9b58b" />
+          <path d="M198 280L235 294V335L198 321Z" fill="#273c31" />
+        </svg>
+      </div>
+      <div className="workbench-bottom">
+        <div>
+          <span>Code. Connect. Build.</span>
+        </div>
+        <span className="workbench-hint" aria-hidden="true"/>
+      </div>
+    </div>
+  );
+}

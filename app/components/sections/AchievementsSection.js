@@ -1,32 +1,33 @@
 import Image from "next/image";
 import { ArrowUpRight, Globe2 } from "lucide-react";
 import { InstagramLogo, LinkedInLogo, XLogo } from "../ui/BrandLogos";
+import { SectionHeading } from "../ui/SectionHeading";
 
 export function AchievementsSection({ achievements, moments = [] }) {
   return (
-    <section className="content-section" id="achievements" aria-labelledby="achievements-title">
-      <div className="section-title">
-        <h2 id="achievements-title">Achievements</h2>
-        <span aria-hidden="true" />
-      </div>
+    <section
+      className="content-section"
+      id="achievements"
+      aria-labelledby="achievements-title"
+    >
+      <SectionHeading id="achievements-title" number="03">
+        Achievements &amp; moments
+      </SectionHeading>
 
       <div className="achievement-list">
         {achievements.map((achievement) => {
           const Icon = achievement.icon;
-          const ActionIcon = achievement.platform === "Instagram"
-            ? InstagramLogo
-            : achievement.platform === "Website"
-              ? Globe2
-              : LinkedInLogo;
+          const ActionIcon =
+            achievement.platform === "Instagram"
+              ? InstagramLogo
+              : achievement.platform === "Website"
+                ? Globe2
+                : LinkedInLogo;
 
           return (
             <article className="achievement-row" key={achievement.title}>
               <div className="achievement-meta">
-                <span
-                  className="achievement-icon"
-                  style={{ "--achievement-accent": achievement.accent }}
-                  aria-hidden="true"
-                >
+                <span className="achievement-icon" aria-hidden="true">
                   <Icon size={19} />
                 </span>
                 <span>{achievement.year}</span>
@@ -72,7 +73,7 @@ export function AchievementsSection({ achievements, moments = [] }) {
                 <Image
                   alt={moment.imageAlt}
                   fill
-                  sizes="(max-width: 760px) 100vw, 50vw"
+                  sizes="(max-width: 600px) 100vw, 450px"
                   src={moment.image}
                 />
               </div>

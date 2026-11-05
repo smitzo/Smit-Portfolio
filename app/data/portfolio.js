@@ -54,7 +54,7 @@ export const projectCatalog = {
       "A synthetic data platform for relational, document, and graph datasets. It preserves keys and relationships, supports deterministic runs and validation, and keeps AI-assisted plans reviewable before generation.",
     tags: ["Python", "FastAPI", "PostgreSQL", "Next.js", "LLM workflows"],
   },
-   urlShortener: {
+  urlShortener: {
     title: "URL Shortener",
     icon: Link2,
     eyebrow: "Production-minded link service",
