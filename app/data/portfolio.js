@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import {
   BarChart3,
   Bot,
@@ -36,12 +38,17 @@ export const navItems = [
   ["Contact", "#contact"],
 ];
 
-/*
- * Project content and display order are intentionally separate. Reorder the
- * keys in projectOrder without moving or duplicating project details.
- */
+// Projects and achievements use the same order field. Lower numbers appear first.
+// Leave gaps to move one card between two others, or set order to null to hide it.
+function orderedCards(cards) {
+  return cards
+    .filter((card) => Number.isFinite(card.order))
+    .sort((a, b) => a.order - b.order);
+}
+
 export const projectCatalog = {
   databoom: {
+    order: 30,
     title: "DataBoom",
     icon: Network,
     eyebrow: "Synthetic data platform",
@@ -54,6 +61,7 @@ export const projectCatalog = {
     tags: ["Python", "FastAPI", "PostgreSQL", "Next.js", "LLM workflows"],
   },
   urlShortener: {
+    order: 70,
     title: "URL Shortener",
     icon: Link2,
     eyebrow: "Production-minded link service",
@@ -66,6 +74,7 @@ export const projectCatalog = {
     tags: ["Node.js", "Express", "TypeScript", "Prisma", "PostgreSQL"],
   },
   fuelUp: {
+    order: 50,
     title: "Fuel Up",
     icon: Fuel,
     eyebrow: "Fuel and route planner",
@@ -81,6 +90,7 @@ export const projectCatalog = {
     tags: ["Django", "Next.js", "TypeScript", "Redis", "Docker"],
   },
   financeAgent: {
+    order: 10,
     title: "Finance Agent",
     icon: Bot,
     eyebrow: "Freight-bill validation",
@@ -97,6 +107,7 @@ export const projectCatalog = {
     tags: ["FastAPI", "PostgreSQL", "LangGraph", "Neo4j", "Python"],
   },
   clipboard: {
+    order: 60,
     title: "Clipboard",
     icon: ShieldCheck,
     eyebrow: "Cross-device text sharing",
@@ -112,6 +123,7 @@ export const projectCatalog = {
     tags: ["Node.js", "React", "WebSockets"],
   },
   employeeAnalytics: {
+    order: 40,
     title: "Workpulse",
     icon: BarChart3,
     eyebrow: "Operational reporting",
@@ -127,6 +139,7 @@ export const projectCatalog = {
     tags: ["Django", "Next.js", "PostgreSQL", "Python"],
   },
   claimProcessor: {
+    order: 20,
     title: "Mediclaim OS",
     icon: FileJson2,
     eyebrow: "Document automation",
@@ -141,6 +154,7 @@ export const projectCatalog = {
   },
 
   paintCostAnalytics: {
+    order: null,
     title: "Paint Cost Analytics Tool",
     icon: BarChart3,
     eyebrow: "Manufacturing analytics",
@@ -153,6 +167,7 @@ export const projectCatalog = {
     tags: ["Python", "Pandas", "openpyxl", "Tkinter"],
   },
   navijob: {
+    order: null,
     title: "Navijob",
     icon: BriefcaseBusiness,
     eyebrow: "Job platform",
@@ -165,22 +180,9 @@ export const projectCatalog = {
   },
 };
 
-export const projectOrder = [
-  "financeAgent",
-  "claimProcessor",
-  "databoom",
-  "employeeAnalytics",
-  "fuelUp",
-  "clipboard",
-  "urlShortener",
-  // "paintCostAnalytics",
-  // "navijob",
-];
-
-export const projects = projectOrder.map((key) => ({
-  id: key,
-  ...projectCatalog[key],
-}));
+export const projects = orderedCards(
+  Object.entries(projectCatalog).map(([id, project]) => ({ id, ...project })),
+);
 
 export const timeline = [
   {
@@ -245,27 +247,22 @@ export const timeline = [
   },
 ];
 
-export const achievements = [
+// The static build includes the residency photo once it is added to public/achievements.
+const iCreatePhoto = ["jpg", "jpeg", "png", "webp"]
+  .map((extension) => `/achievements/icreate.${extension}`)
+  .find((src) => existsSync(join(process.cwd(), "public", src)));
+
+export const achievements = orderedCards([
   {
-    year: "2024",
-    title: "iCreate Idea Accelerator (Startup Incubator residency)",
-    organization: "iCreate",
-    category: "Startup accelerator",
-    description:
-      "Selected for the iCreate Idea Accelerator Program and received structured mentorship for developing an early-stage technology idea.",
-    icon: Lightbulb,
-    accent: "#0c8ea0",
-    tags: ["Idea validation", "Startup mentorship", "Innovation"],
-    href: "https://www.linkedin.com/posts/smit-joshi-ab1062224_i-received-the-opportunity-of-having-a-1-share-7155177224197787649-4qfV/",
-    action: "View iCreate experience",
-  },
-  {
+    order: 10,
     year: "2023",
     title: "Smart India Hackathon 2023 Finalist",
     organization: "Smart India Hackathon",
     category: "National hackathon",
     description:
       "Reached the finalist stage of Smart India Hackathon 2023 as part of a team solving a real-world problem through technology.",
+    image: "/Smartindiahackathon.jpeg",
+    imageAlt: "Smit Joshi and the Geeks of AI team at the Smart India Hackathon 2023 Grand Finale",
     icon: Trophy,
     accent: "#6d5dfc",
     tags: ["National finalist", "Team innovation", "Problem solving"],
@@ -273,12 +270,15 @@ export const achievements = [
     action: "View SIH journey",
   },
   {
+    order: 20,
     year: "2023",
     title: "Robofest Gujarat 3.0 Finalist",
     organization: "Gujarat Council on Science and Technology",
     category: "National robotics competition",
     description:
       "Reached the Level 3 finalist stage of Robofest Gujarat 3.0 with a self-balancing robot prototype.",
+    image: "/robofest3.jpeg",
+    imageAlt: "Smit Joshi with his Robofest 3.0 finalist team",
     icon: Bot,
     accent: "#9b663d",
     tags: ["Level 3 finalist", "Self-balancing robot", "Prototype engineering"],
@@ -290,6 +290,37 @@ export const achievements = [
     secondaryPlatform: "X",
   },
   {
+    order: 30,
+    year: "2024",
+    title: "iCreate Idea Accelerator (Startup Incubator residency)",
+    organization: "iCreate",
+    category: "Startup accelerator",
+    description:
+      "Selected for the iCreate Idea Accelerator Program and received structured mentorship for developing an early-stage technology idea.",
+    image: iCreatePhoto,
+    imageAlt: "iCreate Idea Accelerator residency",
+    icon: Lightbulb,
+    accent: "#0c8ea0",
+    tags: ["Idea validation", "Startup mentorship", "Innovation"],
+    href: "https://www.linkedin.com/posts/smit-joshi-ab1062224_i-received-the-opportunity-of-having-a-1-share-7155177224197787649-4qfV/",
+    action: "View iCreate experience",
+  },
+  {
+    order: 40,
+    type: "recognition",
+    title: "Taking on the harder brief.",
+    quote: "The design held up all the way through.",
+    author: "Fifi",
+    attribution: "Founder, Maxed",
+    description:
+      "I chose the crypto tax brief for Maxed’s Founding Engineer interview. I wasn’t selected, but the founder recognised my domain-aware design, edge-case testing, and attention to production reliability. That feedback is a milestone I’m proud of.",
+    highlights: ["Edge cases first", "Extensible design", "Production reliability"],
+    postId: "2095768795310960886",
+    postUrl: "https://x.com/smitjoshi28/status/2095768795310960886",
+    image: "/achievements/maxed-founder-feedback.png",
+  },
+  {
+    order: 50,
     year: "2023",
     title: "CSI GCET Core Team Member",
     organization: "Computer Society of India, GCET Student Branch",
@@ -303,25 +334,7 @@ export const achievements = [
     action: "View CSI announcement",
     platform: "Instagram",
   },
-];
-
-export const achievementMoments = [
-  {
-    title: "Smart India Hackathon 2023",
-    detail: "Grand Finale team",
-    image: "/Smartindiahackathon.jpeg",
-    imageAlt:
-      "Smit Joshi and the Geeks of AI team at the Smart India Hackathon 2023 Grand Finale",
-    accent: "#6d5dfc",
-  },
-  {
-    title: "Robofest 3.0",
-    detail: "Finalist team",
-    image: "/robofest3.jpeg",
-    imageAlt: "Smit Joshi with his Robofest 3.0 finalist team",
-    accent: "#9b663d",
-  },
-];
+]);
 
 export const skills = [
   {

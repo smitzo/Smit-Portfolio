@@ -1,6 +1,5 @@
 import {
   achievements,
-  achievementMoments,
   hobbies,
   navItems,
   profile,
@@ -29,10 +28,7 @@ export function PortfolioPage() {
       <main className="portfolio-layout" id="main-content" tabIndex={-1}>
         <ExperienceSection timeline={timeline} />
         <ProjectsSection projects={projects} />
-        <AchievementsSection
-          achievements={achievements}
-          moments={achievementMoments}
-        />
+        <AchievementsSection achievements={achievements} />
         <AboutSection profile={profile} skills={skills} hobbies={hobbies} />
       </main>
       <ContactSection profile={profile} />
