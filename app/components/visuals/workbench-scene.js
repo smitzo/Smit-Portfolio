@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createWorkbenchFlight } from "./workbench-flight";
 
 // Original procedural artwork. Shared geometry/materials keep the scene small.
 export function createWorkbench(host) {
@@ -45,6 +46,7 @@ export function createWorkbench(host) {
   const stud = new THREE.CylinderGeometry(0.085, 0.085, 0.045, 12);
   const materials = new Map();
   const pieces = [];
+  let buildStage = 0;
   function material(color, roughness = 0.65) {
     const key = `${color}:${roughness}`;
     if (!materials.has(key))
@@ -72,7 +74,9 @@ export function createWorkbench(host) {
       group.position.copy(mesh.position);
       world.add(group);
     }
-    pieces.push({ mesh, group, y, delay: pieces.length * 0.009 });
+    pieces.push({ mesh, group, x, y, z, sx, sy, sz,
+      delay: buildStage + y * 0.055 + (x + 2.6) * 0.06,
+      turn: pieces.length % 2 ? 0.18 : -0.18 });
     return mesh;
   }
   const ivory = 0xdad9bf,
@@ -98,21 +102,28 @@ export function createWorkbench(host) {
   baseStuds.receiveShadow = true;
   world.add(baseStuds);
   // Workbench legs and individual desktop bricks.
+  buildStage = 0.12;
   for (const x of [-2.15, 2.15])
     for (const z of [-0.9, 0.5]) {
       for (let y = 0.3; y < 1.7; y += 0.3)
         block(x, y, z, 0.28, 0.285, 0.28, dark);
     }
+  buildStage = 0.52;
   for (let x = -2.4; x < 2.5; x += 0.4)
     block(x, 1.85, -0.25, 0.39, 0.23, 2.25, ivory, true);
   // Monitor, stand, keyboard, and colored code lines.
+  buildStage = 0.92;
   block(-0.55, 2.02, -0.7, 0.85, 0.1, 0.5, metal);
   block(-0.55, 2.3, -0.83, 0.15, 0.65, 0.15, dark);
   block(-0.55, 2.95, -0.85, 2.05, 1.27, 0.16, deep);
-  block(-0.55, 2.96, -0.75, 1.83, 1.04, 0.025, 0x263e31);
+  const screen = block(-0.55, 2.96, -0.75, 1.83, 1.04, 0.025, 0x263e31);
+  screen.material = screen.material.clone();
+  screen.material.emissive.set(0x215d3a);
+  screen.material.emissiveIntensity = 0.2;
   const codeLines = [];
+  const lineMarkers = [];
   for (let i = 0; i < 5; i++) {
-    block(
+    lineMarkers.push(block(
       -1.2,
       3.3 - i * 0.17,
       -0.72,
@@ -120,7 +131,7 @@ export function createWorkbench(host) {
       0.045,
       0.018,
       [0x5bd28a, 0xe7c96b, 0x7aacc0, 0xe2aa87, 0x5bd28a][i],
-    );
+    ));
     codeLines.push(block(
       -0.56 + (i % 2) * 0.1,
       3.3 - i * 0.17,
@@ -132,12 +143,14 @@ export function createWorkbench(host) {
     ));
   }
   const codeWidths = codeLines.map((line) => line.scale.x);
+  const codeCenters = codeLines.map((line) => line.position.x);
   const cursor = block(0.13, 2.61, -0.71, 0.035, 0.11, 0.02, green);
   block(-0.45, 2.025, 0.35, 1.55, 0.07, 0.58, 0x677d6e);
   for (let x = -0.99; x <= 0.1; x += 0.19)
     for (let z = 0.16; z < 0.56; z += 0.15)
       block(x, 2.079, z, 0.15, 0.035, 0.105, 0xd7dfce);
   // Three-stack server and storage cluster.
+  buildStage = 1.17;
   const serverLights = [];
   for (let i = 0; i < 3; i++) {
     block(
@@ -156,6 +169,7 @@ export function createWorkbench(host) {
     block(1.75, 2.15 + i * 0.32, -0.323, 0.39, 0.035, 0.025, 0xb4c8b0);
   }
   // Programmer: block-built chair, body, arms, head and dark hair.
+  buildStage = 1.42;
   block(-0.45, 0.8, 1.28, 0.78, 0.16, 0.62, deep);
   block(-0.45, 0.47, 1.28, 0.16, 0.65, 0.16, metal);
   block(-0.45, 1.33, 1.57, 0.82, 1.02, 0.14, deep);
@@ -175,6 +189,52 @@ export function createWorkbench(host) {
   // A pair of simple connected data blocks, built up on the left.
   block(-2.05, 2.12, -0.75, 0.3, 0.3, 0.3, green, true);
   block(-1.98, 2.13, 0.03, 0.42, 0.32, 0.42, 0xa7b6a0, true);
+  block(-1.98, 2.33, 0.03, 0.54, 0.04, 0.54, 0x43756a);
+  block(1.7, 2.98, -0.72, 0.56, 0.04, 0.56, 0x43756a);
+  const flight = createWorkbenchFlight(world, cube, material);
+  const bootTime = 2.8;
+
+  // One line mesh describes the parts at their final positions while the solid bricks arrive.
+  const unitEdges = new THREE.EdgesGeometry(cube);
+  const corners = unitEdges.getAttribute("position");
+  const outline = [];
+  for (const part of pieces) {
+    if (Math.max(part.sx, part.sy, part.sz) < 0.28) continue;
+    for (let i = 0; i < corners.count; i++) {
+      outline.push(part.x + corners.getX(i) * part.sx, part.y + corners.getY(i) * part.sy, part.z + corners.getZ(i) * part.sz);
+    }
+  }
+  unitEdges.dispose();
+  const blueprint = new THREE.LineSegments(
+    new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(outline, 3)),
+    new THREE.LineBasicMaterial({ color: 0x449f86, transparent: true, depthWrite: false }),
+  );
+  world.add(blueprint);
+  // Small data packets travel between the workstation and server after assembly.
+  const circuit = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.35, 2.01, -0.25),
+    new THREE.Vector3(0.4, 2.01, 0.48),
+    new THREE.Vector3(1.4, 2.01, 0.45),
+    new THREE.Vector3(1.7, 2.07, -0.28),
+  ]);
+  const circuitGeometry = new THREE.BufferGeometry().setFromPoints(circuit.getPoints(40));
+  const circuitMaterial = new THREE.LineBasicMaterial({ color: green, transparent: true, opacity: 0.18 });
+  const circuitLine = new THREE.Line(circuitGeometry, circuitMaterial);
+  world.add(circuitLine);
+  const packetGeometry = new THREE.BoxGeometry(0.065, 0.065, 0.065);
+  const packetMaterial = new THREE.MeshBasicMaterial({ color: 0x8dffc3, transparent: true, opacity: 0.8 });
+  const packets = [0, 1, 2].map(() => {
+    const packet = new THREE.Mesh(packetGeometry, packetMaterial);
+    world.add(packet);
+    return packet;
+  });
+  const bootRing = new THREE.Mesh(
+    new THREE.RingGeometry(3.05, 3.075, 72),
+    new THREE.MeshBasicMaterial({ color: green, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }),
+  );
+  bootRing.rotation.x = -Math.PI / 2;
+  bootRing.position.y = 0.13;
+  world.add(bootRing);
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(200, 200),
     new THREE.ShadowMaterial({ opacity: 0.11 }),
@@ -195,6 +255,8 @@ export function createWorkbench(host) {
   let currentX = 0,
     currentY = 0;
   let lastFrame = 0;
+  let assembled = false;
+  let cameraRise = 0;
   let scrollOffset = 0;
   let scrollDirty = true;
   function resize() {
@@ -203,7 +265,7 @@ export function createWorkbench(host) {
     if (!width || !height) return;
     renderer.setSize(width, height, false);
     const aspect = width / Math.max(height, 1),
-      range = 3.45;
+      range = Math.max(3.45, 4.1 / aspect);
     camera.left = -range * aspect;
     camera.right = range * aspect;
     camera.top = range;
@@ -213,7 +275,8 @@ export function createWorkbench(host) {
   function render(time) {
     frame = 0;
     if (disposed || !contextAvailable || !visible || document.hidden) return;
-    if (!reduced && time - lastFrame < 1000 / 30) {
+    const fps = time - start < 8200 ? 60 : 30;
+    if (!reduced && time - lastFrame < 1000 / fps) {
       frame = requestAnimationFrame(render);
       return;
     }
@@ -227,29 +290,65 @@ export function createWorkbench(host) {
       );
       scrollDirty = false;
     }
-    for (const piece of pieces) {
-      const t = reduced
-        ? 1
-        : Math.min(1, Math.max(0, (elapsed - piece.delay) / 0.9));
-      const eased = 1 + 2.1 * Math.pow(t - 1, 3) + 1.1 * Math.pow(t - 1, 2);
-      const lift = (1 - eased) * (2.0 + (piece.delay % 0.3) * 5);
-      piece.mesh.position.y = piece.y + lift;
-      piece.group.position.y = piece.y + lift;
-      piece.mesh.visible = t > 0;
-      piece.group.visible = t > 0;
+    const activity = flight.update(elapsed - bootTime, reduced);
+    blueprint.visible = !reduced && elapsed < bootTime;
+    blueprint.material.opacity = 0.5 * (1 - THREE.MathUtils.smoothstep(elapsed, 1.1, bootTime));
+    if (!assembled || blueprint.visible) {
+      for (const piece of pieces) {
+        const t = !blueprint.visible || piece === pieces[0]
+          ? 1
+          : Math.min(1, Math.max(0, (elapsed - piece.delay) / 1.05));
+        const eased = 1 + 2.1 * Math.pow(t - 1, 3) + 1.1 * Math.pow(t - 1, 2);
+        const remaining = 1 - eased;
+        piece.mesh.position.set(
+          piece.x + remaining * piece.x * 0.48,
+          piece.y + remaining * (0.8 + piece.y * 0.32),
+          piece.z + remaining * piece.z * 0.6,
+        );
+        piece.group.position.copy(piece.mesh.position);
+        const turn = (1 - t) * piece.turn;
+        piece.mesh.rotation.y = turn;
+        piece.group.rotation.y = turn;
+        const scale = reduced ? 1 : 0.94 + 0.06 * eased;
+        piece.mesh.scale.set(piece.sx * scale, piece.sy * scale, piece.sz * scale);
+        piece.group.scale.setScalar(scale);
+        piece.mesh.visible = t > 0;
+        piece.group.visible = t > 0;
+      }
+      assembled = !blueprint.visible;
     }
-    typingHands.forEach((hand, index) => {
-      if (!reduced && elapsed > 2.4)
-        hand.position.y += Math.sin(time * 0.013 + index * Math.PI) * 0.025;
-    });
-    if (elapsed > 2.4 || reduced) {
-      cursor.visible = reduced || Math.sin(time * 0.006) > 0;
+    if (elapsed >= bootTime || reduced) {
+      const typing = activity.cycle / 0.35;
+      const row = Math.min(4, Math.floor(typing));
       codeLines.forEach((line, index) => {
-        line.scale.x = codeWidths[index] * (reduced ? 1 : 0.85 + 0.15 * Math.sin(time * 0.0018 - index));
+        line.visible = lineMarkers[index].visible = !activity.showSprite;
+        const width = Math.min(1, Math.max(0.025, typing - index));
+        line.scale.x = codeWidths[index] * width;
+        line.position.x = codeCenters[index] - codeWidths[index] * (1 - width) / 2;
       });
-      serverLights.forEach((light, index) => {
-        light.material.emissiveIntensity = reduced ? 0.3 : 0.25 + 0.65 * Math.max(0, Math.sin(time * 0.003 - index * 1.6));
+      cursor.visible = !activity.showSprite && Math.sin(time * 0.008) > 0;
+      cursor.position.set(codeCenters[row] - codeWidths[row] / 2 + codeLines[row].scale.x + 0.05, 3.3 - row * 0.17, -0.71);
+      typingHands.forEach((hand, i) => {
+        const stroke = !reduced && typing < 5 ? Math.sin(time * 0.018 + i * Math.PI) * 0.045 : 0;
+        hand.position.y = 1.77 + stroke;
       });
+    }
+    circuitLine.visible = reduced || elapsed >= bootTime;
+    const signal = (activity.cycle - 1.4) / 0.78;
+    packets.forEach((packet, index) => {
+      const position = signal - index * 0.09;
+      packet.visible = !reduced && elapsed >= bootTime && position > 0 && position < 1;
+      if (packet.visible) circuit.getPoint(position, packet.position);
+    });
+    serverLights.forEach((light, index) => {
+      const received = Math.max(0, 1 - Math.abs(activity.cycle - 2.12 - index * 0.12) * 3);
+      light.material.emissiveIntensity = reduced ? 0.4 : 0.3 + received * 2.5;
+    });
+    const boot = (elapsed - bootTime) / 0.9;
+    bootRing.visible = !reduced && boot > 0 && boot < 1;
+    if (bootRing.visible) {
+      bootRing.scale.setScalar(0.8 + boot * 0.35);
+      bootRing.material.opacity = (1 - boot) * 0.22;
     }
     currentX += (pointer.x - currentX) * 0.06;
     currentY += (pointer.y - currentY) * 0.06;
@@ -258,13 +357,19 @@ export function createWorkbench(host) {
       : -0.08 + currentX * 0.12 + scrollOffset * 0.18;
     world.rotation.x = reduced ? 0 : currentY * 0.04;
     world.position.y = reduced ? 0 : -scrollOffset * 0.18;
+    // Ease the framing upward during the hop and settle back onto the desk on landing.
+    if (cameraRise !== activity.arc) {
+      cameraRise = activity.arc;
+      camera.zoom = 1 - cameraRise * 0.12;
+      camera.position.y = 6.5 + cameraRise * 0.85;
+      camera.lookAt(0, 1.35 + cameraRise * 0.85, 0);
+      camera.updateProjectionMatrix();
+    }
     renderer.render(scene, camera);
     host.dataset.scene = "ready";
     host.dataset.motion = reduced
       ? "reduced"
-      : elapsed < 2.8
-        ? "assembling"
-        : "idle";
+      : elapsed < bootTime ? "assembling" : activity.flying ? "flying" : "idle";
     if (!reduced) frame = requestAnimationFrame(render);
   }
   function schedule() {
@@ -365,6 +470,16 @@ export function createWorkbench(host) {
     ground.material.dispose();
     for (const value of materials.values()) value.dispose();
     serverLights.forEach((light) => light.material.dispose());
+    screen.material.dispose();
+    flight.dispose();
+    blueprint.geometry.dispose();
+    blueprint.material.dispose();
+    circuitGeometry.dispose();
+    circuitMaterial.dispose();
+    packetGeometry.dispose();
+    packetMaterial.dispose();
+    bootRing.geometry.dispose();
+    bootRing.material.dispose();
     renderer.dispose();
     canvas.remove();
     delete host.dataset.scene;

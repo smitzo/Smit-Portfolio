@@ -27,7 +27,7 @@ export function DeveloperWorkbench() {
   return (
     <div
       className="workbench"
-      aria-label="Animated block-built developer desk with a computer, servers, and a programmer"
+      aria-label="Block-built developer desk with a programmer, a server rack, and a miniature rocket"
     >
       <div className="workbench-label">
         <span className="status-dot" />
@@ -38,7 +38,7 @@ export function DeveloperWorkbench() {
         className="workbench-stage"
         ref={host}
         tabIndex={0}
-        aria-label="Block-built developer desk. Hover, focus, or tap to rebuild."
+        aria-label="Hover, focus, or tap to rebuild the desk and launch the brick rocket."
       >
         <svg
           className="workbench-fallback"
@@ -83,6 +83,11 @@ export function DeveloperWorkbench() {
             stroke="#55c589"
             strokeWidth="5"
           />
+          <g transform="translate(410 145)">
+            <path d="M-8 0V-14H-6V-23H6V-14H8V0Z" fill="#eee5ce" stroke="#405c50" strokeWidth="2" />
+            <path d="M-4-24V-30H0V-34H3V-30H5V-24ZM-8-11L-14 1H-8ZM8-11L14 1H8Z" fill="#ca7348" />
+            <path d="M-3-16H3V-10H-3Z" fill="#368477" />
+          </g>
           <circle cx="215" cy="250" r="24" fill="#d9b58b" />
           <path d="M198 280L235 294V335L198 321Z" fill="#273c31" />
         </svg>
