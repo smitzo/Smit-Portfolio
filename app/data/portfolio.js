@@ -2,7 +2,6 @@ import {
   BarChart3,
   Bot,
   BriefcaseBusiness,
-  Building2,
   Code2,
   Database,
   FileJson2,
@@ -185,8 +184,8 @@ export const projects = projectOrder.map((key) => ({
 
 export const timeline = [
   {
-    years: "Jul 2025 - Present",
-    startDate: "2025-07-01",
+    years: "Jan 2025 - Present",
+    startDate: "2025-01-01",
     endDate: null,
     title: "Software Developer",
     org: "Odoo",
@@ -194,33 +193,16 @@ export const timeline = [
     team: "R&D Accounting & Invoicing",
     state: "progress",
     description:
-      "Backend product engineering across accounting, invoicing, tax, and compliance systems.",
+      "I develop accounting and invoicing features in Python. For Japan, I built tamper-evident storage for scanned bills and receipts so auditors can verify that a scan has stayed intact since it was timestamped.",
     icon: BriefcaseBusiness,
     points: [
-      "Build Python services, REST APIs, and ORM-backed business logic",
-      "Work on e-invoicing, tax reports, validation, and third-party integrations",
-      "Implemented B2G e-invoicing flow for Greek users",
-      "Contribute tests, debugging, and technical documentation",
+      "Protected original scans from edits and linked each corrected scan to the version it replaced.",
+      "Queued RFC 3161 timestamp requests so uploads could finish while the provider processed them. Rate-limited requests are retried, and Odoo can recover a cached timestamp if it misses the reply.",
+      "Implemented e-invoicing for Greek businesses that bill government customers.",
+      "Build tax reports and accounting integrations with the Odoo ORM and REST APIs, and contribute tests, fixes and technical documentation.",
     ],
     href: profile.odooGithub,
     action: "Open-source contributions",
-  },
-  {
-    years: "Jan 2025 - Jul 2025",
-    startDate: "2025-01-01",
-    endDate: "2025-07-01",
-    title: "Software Development Intern",
-    org: "Odoo",
-    orgHref: profile.odoo,
-    team: "R&D Accounting & Invoicing",
-    state: "completed",
-    description:
-      "Product development and testing across integrated business workflows.",
-    icon: Building2,
-    points: [
-      "Built accounting and invoicing customizations",
-      "Contributed to testing, triage, and product fixes",
-    ],
   },
   {
     years: "Oct 2024 - Jan 2025",
