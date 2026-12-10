@@ -6,23 +6,35 @@ import { animate, motion, useInView, useReducedMotion } from "motion/react";
 
 export function Reveal({ as = "div", delay = 0, children, ...props }) {
   const ref = useRef(null);
-  const played = useRef(false);
+  const state = useRef("idle");
   const visible = useInView(ref, { once: true, margin: "0px 0px -24px 0px" });
   const reduced = useReducedMotion();
   const Element = motion[as];
 
+  // Hide only content that starts below the fold, so nothing on screen blinks out after hydration.
   useEffect(() => {
+    const element = ref.current;
+    if (!element || reduced || state.current !== "idle") return;
+    if (element.getBoundingClientRect().top > innerHeight) {
+      state.current = "pending";
+      animate(element, { opacity: 0, y: 14 }, { duration: 0 });
+    } else {
+      state.current = "done";
+    }
+  }, [reduced]);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
     if (reduced) {
-      if (ref.current) animate(ref.current, { opacity: 1, y: 0, filter: "blur(0px)" }, { duration: 0 });
+      state.current = "done";
+      animate(element, { opacity: 1, y: 0 }, { duration: 0 });
       return;
     }
-    if (!visible || played.current) return;
-    played.current = true;
-    const animation = animate(ref.current, {
-      opacity: [0, 1],
-      y: [14, 0],
-      filter: ["blur(4px)", "blur(0px)"],
-    }, { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] });
+    if (!visible || state.current !== "pending") return;
+    state.current = "done";
+    // Opacity and transform stay on the compositor; a blur filter would repaint every frame.
+    const animation = animate(element, { opacity: 1, y: 0 }, { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] });
     return () => animation.complete();
   }, [visible, reduced, delay]);
 

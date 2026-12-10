@@ -7,7 +7,7 @@ export function AboutSection({ profile, skills, hobbies }) {
     <section className="content-section about-section" id="about" aria-labelledby="about-title">
       <SectionHeading id="about-title" number="05">A little about me</SectionHeading>
       <div className="about-intro">
-        <p className="about-copy">I build reliable backend systems and practical AI tools that solve real business problems. My work at <a className="inline-link" href={profile.odoo} target="_blank" rel="noreferrer">Odoo</a> spans accounting, invoicing, and automation, with a focus on useful, maintainable software.</p>
+        <p className="about-copy">I like problems where software has to be right, not just fast: money, audit evidence, regulated documents. At <a className="inline-link" href={profile.odoo} target="_blank" rel="noreferrer">Odoo</a> that means accounting localisation. In my own projects it means AI workflows where deterministic checks decide and the model helps only where rules run out, so every result can be explained.</p>
         <p className="profile-location"><MapPin size={18} aria-hidden="true" />{profile.location}</p>
       </div>
       <SectionHeading id="stack-title" as="h3" visual="skills">Technical skills</SectionHeading>

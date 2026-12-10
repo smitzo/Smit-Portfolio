@@ -20,11 +20,11 @@ export const metadata = {
   ),
   title: "Smit Joshi | Backend & AI Engineer",
   description:
-    "Smit Joshi builds reliable backend systems, data-intensive products, and practical AI workflows.",
+    "Smit Joshi is a backend and AI engineer at Odoo, building accounting localisation, LangGraph agents with deterministic guardrails, and reliable Python services.",
   openGraph: {
     title: "Smit Joshi | Backend & AI Engineer",
     description:
-      "Backend systems, data-intensive products, and practical AI workflows.",
+      "Backend systems that hold up and AI that does useful work: Odoo accounting localisation, LangGraph agents and Python services.",
     type: "website",
   },
 };
