@@ -6,8 +6,9 @@ import {
   projects,
   skills,
   timeline,
-  writing,
 } from "../../data/portfolio";
+import { blogIntro } from "../../data/blogs";
+import { getPosts, getUpcomingPosts } from "../../lib/blog";
 import { SiteHeader } from "./SiteHeader";
 import { ScrollEffects } from "../visuals/ScrollEffects";
 import { HeroSection } from "../sections/HeroSection";
@@ -16,9 +17,10 @@ import { AchievementsSection } from "../sections/AchievementsSection";
 import { ContactSection } from "../sections/ContactSection";
 import { ExperienceSection } from "../sections/ExperienceSection";
 import { ProjectsSection } from "../sections/ProjectsSection";
-import { WritingSection } from "../sections/WritingSection";
+import { BlogsSection } from "../sections/BlogsSection";
 
-export function PortfolioPage() {
+export async function PortfolioPage() {
+  const [posts, upcoming] = await Promise.all([getPosts(), getUpcomingPosts()]);
   return (
     <div className="site-shell" id="top">
       <ScrollEffects />
@@ -31,7 +33,7 @@ export function PortfolioPage() {
         <ExperienceSection timeline={timeline} />
         <ProjectsSection projects={projects} />
         <AchievementsSection achievements={achievements} />
-        <WritingSection posts={writing} />
+        <BlogsSection posts={posts} upcoming={upcoming} intro={blogIntro} />
         <AboutSection profile={profile} skills={skills} hobbies={hobbies} />
       </main>
       <ContactSection profile={profile} />

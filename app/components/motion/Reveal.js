@@ -35,7 +35,8 @@ export function Reveal({ as = "div", delay = 0, children, ...props }) {
     state.current = "done";
     // Opacity and transform stay on the compositor; a blur filter would repaint every frame.
     const animation = animate(element, { opacity: 1, y: 0 }, { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] });
-    return () => animation.complete();
+    // On a route change the element is already detached; completing would animate a removed node.
+    return () => (element.isConnected ? animation.complete() : animation.stop());
   }, [visible, reduced, delay]);
 
   // Server-rendered content stays visible when JavaScript is unavailable.

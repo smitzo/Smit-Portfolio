@@ -4,7 +4,7 @@ const graphics = {
   "experience-title": "experience",
   "projects-title": "projects",
   "achievements-title": "achievements",
-  "writing-title": "writing",
+  "blogs-title": "writing",
 };
 
 export function SectionHeading({ id, number, children, as: Heading = "h2", visual }) {

@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { ThemeToggle } from "../ui/ThemeToggle";
 
-export function SiteHeader({ profile, navItems }) {
+export function SiteHeader({ profile, navItems, current }) {
   return (
     <header className="site-header">
-      <a className="wordmark" href="#top" aria-label={`${profile.name} home`}>
+      <Link className="wordmark" href="/" aria-label={`${profile.name} home`}>
         <svg
           viewBox="0 0 28 28"
           width="26"
@@ -25,19 +26,20 @@ export function SiteHeader({ profile, navItems }) {
         <span>
           smitjoshi<span className="wordmark-dot">.</span>
         </span>
-      </a>
+      </Link>
       <div className="header-actions">
         <ThemeToggle />
         <nav className="nav-links" aria-label="Primary navigation">
           {navItems.map(([label, href]) => (
-            <a
+            <Link
               className={`nav-link ${href === "#contact" ? "nav-contact" : ""}`}
               key={href}
               href={href}
+              aria-current={current === href ? "page" : undefined}
             >
               {label}
               {href === "#contact" ? <span aria-hidden="true">↗</span> : null}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>
