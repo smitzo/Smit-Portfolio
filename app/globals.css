@@ -229,6 +229,13 @@ svg { flex-shrink: 0; }
 .experience-duration { display: block; font-size: var(--text-body); color: var(--muted); margin-top: 8px; }
 .experience-team { margin-top: 8px; color: var(--accent); }
 .experience-description { max-width: 760px; margin-top: 8px; color: var(--muted); }
+.experience-highlights { display: grid; gap: 12px; margin-top: 16px; }
+.experience-highlight { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 8px; background: color-mix(in srgb, var(--soft) 45%, var(--surface)); }
+.highlight-label { width: fit-content; padding: 1px 9px; border-radius: 999px; background: var(--soft); color: var(--accent); font-family: var(--mono); letter-spacing: 0.02em; }
+.experience-highlight h4 { margin: 0; font-size: var(--text-body); font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+.highlight-body { color: var(--muted); }
+.highlight-details { display: grid; gap: 6px; padding-left: 20px; list-style: disc; color: var(--muted); }
+.experience-highlight .tech-tags { margin-top: auto; padding-top: 4px; }
 .experience-extras { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; margin-top: 4px; }
 .experience-details { min-width: 0; }
 .experience-details > summary { width: fit-content; min-height: 40px; padding-top: 6px; color: var(--accent); }
@@ -470,6 +477,7 @@ svg { flex-shrink: 0; }
   .profile-location { max-width: none; }
 }
 @media (max-width: 760px) {
+  .experience-highlight { padding: 14px; }
   :root { --text-body: 16px; --text-heading: 24px; --text-display: 56px; --project-card-height: 660px; }
   .site-shell { width: calc(100% - 32px); }
   html { scroll-padding-top: 140px; }

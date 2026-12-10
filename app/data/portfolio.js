@@ -221,13 +221,30 @@ export const timeline = [
     team: "R&D Accounting & Invoicing",
     state: "progress",
     description:
-      "I develop accounting and invoicing features in Python. For Japan, I built tamper-evident storage for scanned bills and receipts so auditors can verify that a scan has stayed intact since it was timestamped.",
+      "I build accounting localisation in Python: turning a country's invoicing and record-keeping rules into Odoo features that stay correct when networks, providers and users don't behave.",
     icon: BriefcaseBusiness,
+    highlights: [
+      {
+        label: "Japan",
+        title: "Trusted timestamps for scanned bills",
+        body: "Tamper-evident storage for scanned bills and receipts. Each original file is hashed and timestamped by an RFC 3161 authority, so an auditor can later prove those exact bytes existed at that time.",
+        details: [
+          "Originals are protected from edits; a corrected scan is linked to the version it replaces.",
+          "Timestamp requests are queued, so uploads finish while the authority works, and rate-limited calls are retried.",
+          "A token only counts when it matches the file's digest. If Odoo misses the authority's reply, it can recover the cached timestamp.",
+        ],
+        tags: ["RFC 3161", "SHA-256", "Job queue", "Python"],
+      },
+      {
+        label: "Greece",
+        title: "B2G e-invoicing",
+        body: "Implemented e-invoicing for Greek businesses that bill government customers, so their public-sector invoices are issued electronically from Odoo Accounting.",
+        tags: ["E-invoicing", "Localisation", "Odoo ORM"],
+      },
+    ],
     points: [
-      "Protected original scans from edits and linked each corrected scan to the version it replaced.",
-      "Queued RFC 3161 timestamp requests so uploads could finish while the provider processed them. Rate-limited requests are retried, and Odoo can recover a cached timestamp if it misses the reply.",
-      "Implemented e-invoicing for Greek businesses that bill government customers.",
-      "Build tax reports and accounting integrations with the Odoo ORM and REST APIs, and contribute tests, fixes and technical documentation.",
+      "Build tax reports and accounting integrations with the Odoo ORM and REST APIs.",
+      "Contribute tests, fixes and technical documentation across the accounting localisations.",
     ],
     href: profile.odooGithub,
     action: "Open-source contributions",
