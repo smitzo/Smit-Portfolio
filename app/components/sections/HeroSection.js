@@ -1,6 +1,6 @@
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { GithubLogo } from "../ui/BrandLogos";
-import { DeveloperWorkbench } from "../visuals/DeveloperWorkbench";
+import { HeroScene } from "../visuals/HeroScene";
 
 export function HeroSection({ profile }) {
   return (
@@ -13,7 +13,7 @@ export function HeroSection({ profile }) {
         <h1 id="hero-title">
           Smit Joshi<span>.</span>
         </h1>
-        <p className="hero-statement">Backend systems.<br />Practical AI. Thoughtfully built.</p>
+        <p className="hero-statement">Backend engineering.<br />AI that does useful work.</p>
         <p className="hero-description">
           I build the systems behind useful software. Currently at{" "}
           <a
@@ -44,7 +44,7 @@ export function HeroSection({ profile }) {
         </div>
         <p className="hero-location">Gandhinagar, India</p>
       </div>
-      <DeveloperWorkbench />
+      <HeroScene />
     </section>
   );
 }

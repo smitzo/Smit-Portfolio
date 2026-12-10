@@ -1,21 +1,19 @@
 import { ArrowUpRight } from "lucide-react";
 import { Duration } from "../ui/Duration";
 import { SectionHeading } from "../ui/SectionHeading";
+import { TracingBeam } from "../motion/TracingBeam";
+import { Reveal } from "../motion/Reveal";
 
 export function ExperienceSection({ timeline }) {
   return (
     <section className="experience-section" id="experience" aria-labelledby="experience-title">
       <SectionHeading id="experience-title" number="01">Experience &amp; education</SectionHeading>
-      <div className="experience-list">
-        <span className="timeline-track" aria-hidden="true">
-          <span className="timeline-fill" />
-          <span className="timeline-head" />
-        </span>
+      <TracingBeam className="experience-list">
         {timeline.map((item) => {
           const Icon = item.icon;
           const education = item.state === "education";
           return (
-            <article className={`experience-item ${education ? "education-card" : ""}`} id={education ? "education" : undefined} key={`${item.years}-${item.title}`}>
+            <Reveal as="article" className={`experience-item ${education ? "education-card" : ""}`} id={education ? "education" : undefined} key={`${item.years}-${item.title}`}>
               <div className={`experience-mark ${item.org === "Odoo" ? "odoo-mark" : ""}`} aria-hidden="true">
                 {item.org === "Odoo" ? (
                   <svg viewBox="0 0 32 32" width="25" height="25">
@@ -47,10 +45,10 @@ export function ExperienceSection({ timeline }) {
                   {item.href ? <a className="text-link experience-source" href={item.href} target="_blank" rel="noreferrer" aria-label={item.action}>Contributions<ArrowUpRight size={16} aria-hidden="true" /></a> : null}
                 </div>
               </div>
-            </article>
+            </Reveal>
           );
         })}
-      </div>
+      </TracingBeam>
     </section>
   );
 }

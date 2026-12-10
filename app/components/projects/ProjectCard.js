@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { GithubLogo } from "../ui/BrandLogos";
 import { ProjectArtwork } from "./ProjectArtwork";
+import { MagicCard } from "../motion/MagicCard";
 
 export function ProjectCard({ project, index }) {
   const href = project.liveHref || project.githubHref;
@@ -16,9 +17,10 @@ export function ProjectCard({ project, index }) {
     <ProjectArtwork project={project} />
   );
   return (
-    <article
+    <MagicCard
       className={`project-card project-${project.id}`}
       id={`project-${project.id}`}
+      delay={(index % 2) * 0.07}
     >
       {href ? (
         <a
@@ -85,6 +87,6 @@ export function ProjectCard({ project, index }) {
           ) : null}
         </div>
       </div>
-    </article>
+    </MagicCard>
   );
 }

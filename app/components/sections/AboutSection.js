@@ -1,5 +1,6 @@
 import { MapPin } from "lucide-react";
 import { SectionHeading } from "../ui/SectionHeading";
+import { Reveal } from "../motion/Reveal";
 
 export function AboutSection({ profile, skills, hobbies }) {
   return (
@@ -11,12 +12,12 @@ export function AboutSection({ profile, skills, hobbies }) {
       </div>
       <SectionHeading id="stack-title" as="h3" visual="skills">Technical skills</SectionHeading>
       <div className="stack-groups" id="stack" aria-labelledby="stack-title">
-        {skills.map((group) => {
+        {skills.map((group, index) => {
           const Icon = group.icon;
-          return <div className="stack-group" key={group.title}>
+          return <Reveal className="stack-group" key={group.title} delay={(index % 2) * 0.07}>
             <h3><Icon size={20} aria-hidden="true" />{group.title}</h3>
             <ul className="tech-tags">{group.items.map((item) => <li key={item}>{item === "Odoo" ? <a className="inline-link" href={profile.odoo} target="_blank" rel="noreferrer">Odoo</a> : item}</li>)}</ul>
-          </div>;
+          </Reveal>;
         })}
       </div>
       <div className="interests-section" id="interests">

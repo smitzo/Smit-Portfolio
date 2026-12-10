@@ -2,11 +2,12 @@ import Image from "next/image";
 import { ArrowUpRight, Globe2, Quote } from "lucide-react";
 import { InstagramLogo, LinkedInLogo, XLogo } from "../ui/BrandLogos";
 import { SectionHeading } from "../ui/SectionHeading";
+import { Reveal } from "../motion/Reveal";
 import { XPostEmbed } from "../ui/XPostEmbed";
 
 function FounderRecognition({ recognition }) {
   return (
-    <article className="founder-recognition" aria-labelledby="founder-recognition-title">
+    <Reveal as="article" className="founder-recognition" aria-labelledby="founder-recognition-title">
       <div className="founder-recognition-copy">
         <span className="founder-recognition-label">Founder recognition</span>
         <h3 id="founder-recognition-title">{recognition.title}</h3>
@@ -49,16 +50,16 @@ function FounderRecognition({ recognition }) {
           <XLogo size={17} /> Read the original post
         </a>
       </div>
-    </article>
+    </Reveal>
   );
 }
 
-function AchievementCard({ achievement }) {
+function AchievementCard({ achievement, delay }) {
   const Icon = achievement.icon;
   const ActionIcon = { Instagram: InstagramLogo, Website: Globe2 }[achievement.platform] ?? LinkedInLogo;
 
   return (
-    <article className="achievement-card">
+    <Reveal as="article" className="achievement-card" delay={delay}>
       {achievement.image && (
         <div className="achievement-photo">
           <Image
@@ -101,7 +102,7 @@ function AchievementCard({ achievement }) {
           ) : null}
         </div>
       </div>
-    </article>
+    </Reveal>
   );
 }
 
@@ -110,10 +111,10 @@ export function AchievementsSection({ achievements }) {
     <section className="content-section" id="achievements" aria-labelledby="achievements-title">
       <SectionHeading id="achievements-title" number="03">Achievements</SectionHeading>
       <div className="achievement-list">
-        {achievements.map((achievement) => achievement.type === "recognition" ? (
+        {achievements.map((achievement, index) => achievement.type === "recognition" ? (
           <FounderRecognition key={achievement.title} recognition={achievement} />
         ) : (
-          <AchievementCard key={achievement.title} achievement={achievement} />
+          <AchievementCard key={achievement.title} achievement={achievement} delay={(index % 2) * 0.08} />
         ))}
       </div>
     </section>
