@@ -1,7 +1,8 @@
 import { ArrowDownRight, ChevronUp, Layers3 } from "lucide-react";
 import { ProjectCard } from "./ProjectCard";
 
-const INITIAL_PROJECT_COUNT = 5;
+// The strongest AI and backend projects stay visible; the rest sit behind the disclosure.
+const INITIAL_PROJECT_COUNT = 4;
 
 export function ProjectsList({ projects }) {
   const visible = projects.slice(0, INITIAL_PROJECT_COUNT);

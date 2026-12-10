@@ -58,7 +58,7 @@ export const projectCatalog = {
     showDemo: true,
     title: "Finance Agent",
     icon: Bot,
-    eyebrow: "Freight-bill validation",
+    eyebrow: "Agentic freight-bill audit",
     status: "In progress",
     state: "progress",
     featured: true,
@@ -68,8 +68,20 @@ export const projectCatalog = {
     screenshot: "/project-screenshots/finance-agent.png",
     screenshotAlt: "Finance Agent deployed landing page",
     description:
-      "A multi-tenant finance platform for validating carrier bills against contracts, shipments, and bills of lading through deterministic checks and audit-friendly workflows.",
-    tags: ["FastAPI", "PostgreSQL", "LangGraph", "Neo4j", "Python"],
+      "A multi-tenant audit platform that checks carrier freight bills against contracts, shipments and bills of lading, then approves, disputes or escalates each bill.",
+    highlights: [
+      "Deterministic rule checks decide first. The LLM is consulted only for fuzzy carrier or overlapping-contract matches, with a rules fallback.",
+      "Human review runs through LangGraph interrupts, with state checkpointed in PostgreSQL so a paused bill resumes in the same thread.",
+      "Idempotent ingestion per tenant, processed by Celery workers with Neo4j evidence lookups.",
+    ],
+    flow: [
+      "FastAPI ingest",
+      "Celery worker",
+      "Postgres + Neo4j context",
+      "Rules, then LLM",
+      "Approve / dispute / review",
+    ],
+    tags: ["FastAPI", "LangGraph", "PostgreSQL", "Neo4j", "Celery"],
   },
   claimProcessor: {
     order: 20,
@@ -77,15 +89,27 @@ export const projectCatalog = {
     showDemo: true,
     title: "Mediclaim OS",
     icon: FileJson2,
-    eyebrow: "Document automation",
+    eyebrow: "LLM document pipeline",
     status: "Delivered",
     state: "completed",
     accent: "#7654b4",
-    githubHref: "https://github.com/smitzo/Document-Processor",
+    githubHref: "https://github.com/smitzo/Mediclaim-OS",
     liveHref: "",
     description:
-      "A medical-claim PDF service that classifies pages, routes relevant content through dedicated extraction steps, and returns one structured JSON response.",
-    tags: ["FastAPI", "LangGraph", "Python"],
+      "Turns a medical-claim PDF into one validated JSON record covering patient identity, discharge summary and itemised bill.",
+    highlights: [
+      "Hybrid page classifier: text heuristics first, the LLM only for pages it cannot place.",
+      "A per-run LLM call and token budget shared safely across parallel LangGraph extraction agents.",
+      "Idempotency keys, a durable outbox for job dispatch, Decimal money handling, and CI over tests, migrations and Playwright.",
+    ],
+    flow: [
+      "Upload PDF",
+      "Durable job + outbox",
+      "Page segregator",
+      "ID / discharge / bill agents",
+      "Validated JSON",
+    ],
+    tags: ["FastAPI", "LangGraph", "Celery", "PostgreSQL", "Python"],
   },
   databoom: {
     order: 30,
@@ -99,8 +123,20 @@ export const projectCatalog = {
     accent: "#6d5dfc",
     githubHref: "https://github.com/smitzo/DataBoom",
     description:
-      "A synthetic data platform for relational, document, and graph datasets. It preserves keys and relationships, supports deterministic runs and validation, and keeps AI-assisted plans reviewable before generation.",
-    tags: ["Python", "FastAPI", "PostgreSQL", "Next.js", "LLM workflows"],
+      "Generates synthetic relational, document and graph datasets from PostgreSQL schemas, so teams can test on realistic data instead of production copies.",
+    highlights: [
+      "The foreign-key graph is topologically ordered, so parent rows exist before children and every key stays valid.",
+      "LLM generation plans are strictly validated and reviewed before use, with a deterministic planner as fallback.",
+      "Seeded, reproducible runs, with Gaussian-copula and GMM synthesis benchmarked up to 1M rows.",
+    ],
+    flow: [
+      "Schema or live introspection",
+      "Reviewed generation plan",
+      "Seeded rows in FK order",
+      "CSV / JSON / SQL export",
+      "Validation report",
+    ],
+    tags: ["Python", "FastAPI", "PostgreSQL", "Next.js", "LLM planning"],
   },
   urlShortener: {
     order: 40,
@@ -108,13 +144,25 @@ export const projectCatalog = {
     showDemo: true,
     title: "URL Shortener",
     icon: Link2,
-    eyebrow: "Production-minded link service",
+    eyebrow: "Secure link service",
     status: "Active build",
     state: "progress",
     accent: "#0c8ea0",
     githubHref: "https://github.com/smitzo/URL-Shortner",
     description:
-      "A full-stack URL shortener with custom codes, safe-target checks, protected click analytics, CSV exports, audit history, rate limits, and a Dockerized PostgreSQL runtime.",
+      "A short-link service with QR codes and click analytics, built with the abuse and security controls a public link service needs.",
+    highlights: [
+      "Rate limits on the API and on link creation; localhost and private-network targets are rejected.",
+      "Per-link admin keys stored as SHA-256 hashes and compared in constant time to gate analytics and CSV export.",
+      "Redirects return immediately while clicks are recorded in the background.",
+    ],
+    flow: [
+      "Validated create",
+      "nanoid code in Postgres",
+      "302 redirect",
+      "Background click record",
+      "Key-gated analytics",
+    ],
     tags: ["Node.js", "Express", "TypeScript", "Prisma", "PostgreSQL"],
   },
   fuelUp: {
@@ -132,8 +180,12 @@ export const projectCatalog = {
     screenshot: "/project-screenshots/fuel-up.png",
     screenshotAlt: "Fuel Up route-planning interface",
     description:
-      "A route planner for U.S. truckers that compares routes and recommends fuel stops using station prices, vehicle range, and trip constraints, with Redis caching and map visualization.",
-    tags: ["Django", "Next.js", "TypeScript", "Redis", "Docker"],
+      "Plans driving routes and recommends where to refuel, using vehicle range, reserve fuel and station prices.",
+    highlights: [
+      "Redis plan cache with a rebuild lock; keys are versioned by station snapshot and price watermark, so cached plans never outlive their prices.",
+      "Decimal fuel-stop optimiser with rate limiting, price provenance and CI over 160+ tests.",
+    ],
+    tags: ["Django", "PostgreSQL", "Redis", "Next.js", "Docker"],
   },
   employeeAnalytics: {
     order: 60,
@@ -145,13 +197,17 @@ export const projectCatalog = {
     status: "Live",
     state: "completed",
     accent: "#a14875",
-    githubHref: "https://github.com/smitzo/Employee-Data-Analytics-App",
+    githubHref: "https://github.com/smitzo/Workpulse",
     liveHref: "https://employee-data-analytics-app.vercel.app/",
     screenshot: "/project-screenshots/workpulse.png",
     screenshotAlt: "Workpulse demo admin dashboard",
     description:
-      "An analytics application for exploring employee performance data through filters, drill-down views, and reporting flows built around structured spreadsheets.",
-    tags: ["Django", "Next.js", "PostgreSQL", "Python"],
+      "An employee work-log, attendance and analytics dashboard with data scoped to admins, managers and employees.",
+    highlights: [
+      "Role-scoped querysets so each user only aggregates the employees they are allowed to see.",
+      "Heatmaps, ideal-versus-actual and trend analytics, with HTML report export.",
+    ],
+    tags: ["Django REST Framework", "PostgreSQL", "Next.js", "TypeScript"],
   },
   clipboard: {
     order: 70,
@@ -168,8 +224,12 @@ export const projectCatalog = {
     screenshot: "/project-screenshots/clipboard-v2.png",
     screenshotAlt: "Clipboard deployed room-sharing interface",
     description:
-      "A temporary-room clipboard for moving text between devices. Room IDs and QR codes make joining quick, while participants can copy, update, or delete shared content.",
-    tags: ["Node.js", "React", "WebSockets"],
+      "Temporary encrypted rooms for moving text between devices, joined by room ID or QR code.",
+    highlights: [
+      "Room content is encrypted in memory with AES-256-GCM, a fresh IV per write and auth-tag verification.",
+      "Optimistic concurrency with ETags (412 on conflict), bounded in-memory storage and graceful shutdown.",
+    ],
+    tags: ["Node.js", "Express", "React", "Playwright"],
   },
   paintCostAnalytics: {
     order: 80,

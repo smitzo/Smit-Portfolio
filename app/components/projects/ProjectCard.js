@@ -1,12 +1,24 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { GithubLogo } from "../ui/BrandLogos";
 import { ProjectArtwork } from "./ProjectArtwork";
 import { MagicCard } from "../motion/MagicCard";
 
 export function ProjectCard({ project, index }) {
   const href = project.liveHref || project.githubHref;
-  const preview = project.screenshot ? (
+  // A recorded walkthrough stands in for a live demo that is unreliable or hidden.
+  const preview = project.walkthrough ? (
+    <video
+      className="project-walkthrough"
+      src={project.walkthrough.src}
+      poster={project.walkthrough.poster || project.screenshot}
+      controls
+      muted
+      playsInline
+      preload="none"
+      aria-label={`${project.title} walkthrough`}
+    />
+  ) : project.screenshot ? (
     <Image
       src={project.screenshot}
       alt={project.screenshotAlt}
@@ -22,7 +34,7 @@ export function ProjectCard({ project, index }) {
       id={`project-${project.id}`}
       delay={(index % 2) * 0.07}
     >
-      {href ? (
+      {href && !project.walkthrough ? (
         <a
           className="project-preview"
           href={href}
@@ -56,6 +68,16 @@ export function ProjectCard({ project, index }) {
           </span>
         </div>
         <p className="project-description">{project.description}</p>
+        {project.highlights?.length ? (
+          <ul className="project-highlights" aria-label={`${project.title} engineering highlights`}>
+            {project.highlights.map((highlight) => (
+              <li key={highlight}>
+                <Check size={16} aria-hidden="true" />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <ul className="tech-tags" aria-label={`${project.title} technologies`}>
           {project.tags.map((tag) => (
             <li key={tag}>{tag}</li>
@@ -87,6 +109,19 @@ export function ProjectCard({ project, index }) {
           ) : null}
         </div>
       </div>
+      {project.flow?.length ? (
+        <div className="project-flow">
+          <p className="project-flow-label" id={`flow-${project.id}`}>How it works</p>
+          <ol aria-labelledby={`flow-${project.id}`}>
+            {project.flow.map((step, stepIndex) => (
+              <li key={step}>
+                {stepIndex ? <ArrowRight size={14} aria-hidden="true" /> : null}
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : null}
     </MagicCard>
   );
 }
