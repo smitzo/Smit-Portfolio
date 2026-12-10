@@ -16,8 +16,8 @@ export function ExperienceSection({ timeline }) {
             <Reveal as="article" className={`experience-item ${education ? "education-card" : ""}`} id={education ? "education" : undefined} key={`${item.years}-${item.title}`}>
               <div className={`experience-mark ${item.org === "Odoo" ? "odoo-mark" : ""}`} aria-hidden="true">
                 {item.org === "Odoo" ? (
-                  <svg viewBox="0 0 32 32" width="25" height="25">
-                    <circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" strokeWidth="5" />
+                  <svg viewBox="0 0 32 32" width="24" height="24">
+                    <circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" strokeWidth="5.5" />
                   </svg>
                 ) : <Icon size={22} />}
               </div>

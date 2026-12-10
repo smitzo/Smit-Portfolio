@@ -178,7 +178,7 @@ svg { flex-shrink: 0; }
 .workbench-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 10px; color: var(--muted); }
 .workbench-bottom > div { display: flex; flex-wrap: wrap; gap: 16px; }
 .workbench-hint { color: var(--accent); }
-.portfolio-layout { width: min(100%, 1320px); margin-inline: auto; display: flex; flex-direction: column; gap: 48px; padding-top: 36px; }
+.portfolio-layout { display: flex; flex-direction: column; gap: 48px; padding-top: 36px; }
 .portfolio-layout > section { min-width: 0; }
 .section-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .section-heading::after { content: ""; flex: 1; height: 1px; margin-left: 14px; background: var(--rule); order: 1; }
@@ -186,8 +186,9 @@ svg { flex-shrink: 0; }
 .section-heading h2, .section-heading > h3 { font-size: var(--text-heading); }
 .section-heading h2, .section-heading > h3 { min-width: 0; }
 /* Scroll position fills the rail and lights the nodes through education. */
-.experience-list { position: relative; display: grid; gap: 14px; padding-left: 32px; max-width: 960px; margin-inline: auto; }
-.timeline-track { position: absolute; top: 34px; bottom: 34px; left: 8px; width: 3px; background: var(--rule); }
+/* --rail is the centre of the rail and every node, measured from the list's left edge. */
+.experience-list { --list-pad: 32px; --rail: 9px; position: relative; display: grid; gap: 14px; padding-left: var(--list-pad); }
+.timeline-track { position: absolute; top: 34px; bottom: 34px; left: calc(var(--rail) - 1px); width: 2px; border-radius: 2px; background: var(--rule); }
 .timeline-fill { display: block; width: 100%; height: 100%; transform-origin: top; background: var(--accent-bright); box-shadow: 0 0 10px color-mix(in srgb, var(--accent-bright) 50%, transparent); }
 .timeline-head { position: absolute; left: 50%; top: calc(var(--timeline-progress, 1) * 100%); width: 9px; height: 9px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--accent-bright); box-shadow: 0 0 14px 3px color-mix(in srgb, var(--accent-bright) 50%, transparent); }
 .experience-item {
@@ -201,7 +202,7 @@ svg { flex-shrink: 0; }
 .experience-item::before {
   content: "";
   position: absolute;
-  left: -30px;
+  left: calc(var(--rail) - var(--list-pad) - 7px);
   top: 27px;
   width: 14px;
   height: 14px;
@@ -219,7 +220,9 @@ svg { flex-shrink: 0; }
 .experience-item[data-timeline-state="current"] { border-color: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent), 0 6px 24px color-mix(in srgb, var(--accent) 7%, transparent); }
 .experience-item { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 18px; padding: 18px 22px; box-shadow: 0 2px 8px #1d342508; }
 .experience-mark { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--rule); border-radius: 10px; background: var(--soft); color: var(--accent); }
-.odoo-mark { background: #714b67; color: #fff; border-color: #714b67; }
+/* Odoo's own app-icon treatment: a brand-purple ring on a light tile, framed like the other marks. */
+.odoo-mark { background: #fff; color: #714b67; border-color: color-mix(in srgb, #714b67 28%, var(--rule)); }
+:root[data-theme="dark"] .odoo-mark { background: #f4eef2; border-color: #4a3645; }
 .odoo-mark > svg { display: block; }
 .experience-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
 .experience-header > div:first-child { min-width: 0; }
@@ -232,6 +235,7 @@ svg { flex-shrink: 0; }
 .experience-team { margin-top: 8px; color: var(--accent); }
 .experience-description { max-width: 760px; margin-top: 8px; color: var(--muted); }
 .experience-highlights { display: grid; gap: 12px; margin-top: 16px; }
+@media (min-width: 1200px) { .experience-highlights { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } }
 .experience-highlight { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 8px; background: color-mix(in srgb, var(--soft) 45%, var(--surface)); }
 .highlight-label { width: fit-content; padding: 1px 9px; border-radius: 999px; background: var(--soft); color: var(--accent); font-family: var(--mono); letter-spacing: 0.02em; }
 .experience-highlight h4 { margin: 0; font-size: var(--text-body); font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
@@ -387,7 +391,7 @@ svg { flex-shrink: 0; }
 .stack-group { min-width: 0; padding: 26px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
 .stack-group h3 { display: flex; align-items: center; gap: 10px; font-size: var(--text-body); font-weight: 600; letter-spacing: 0; margin-bottom: 20px; }
 .stack-group h3 > svg { width: 20px; height: 20px; color: var(--accent); }
-.interests-section { padding: 28px; margin-top: 24px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.interests-section { padding: 26px; margin-top: 24px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
 .interests-section h3 { font-size: var(--text-body); letter-spacing: 0; margin-bottom: 14px; }
 .interests-section p { max-width: 1000px; color: var(--muted); }
 .interest-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -521,10 +525,8 @@ svg { flex-shrink: 0; }
   .section-heading { gap: 12px; margin-bottom: 24px; }
   .section-heading::after { margin-left: 4px; }
   .section-graphic { width: 58px; height: 36px; }
-  .experience-list { padding-left: 24px; gap: 16px; }
-  .timeline-track { left: 5px; }
+  .experience-list { --list-pad: 24px; --rail: 7px; gap: 16px; }
   .experience-item { padding: 20px; border-radius: 8px; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; }
-  .experience-item::before { left: -26px; top: 27px; }
   .experience-mark { width: 36px; height: 36px; border-radius: 7px; }
   .experience-copy { min-width: 0; }
   .experience-header { flex-direction: column; gap: 12px; }
