@@ -6,6 +6,7 @@ import {
   projects,
   skills,
   timeline,
+  writing,
 } from "../../data/portfolio";
 import { SiteHeader } from "./SiteHeader";
 import { ScrollEffects } from "../visuals/ScrollEffects";
@@ -15,6 +16,7 @@ import { AchievementsSection } from "../sections/AchievementsSection";
 import { ContactSection } from "../sections/ContactSection";
 import { ExperienceSection } from "../sections/ExperienceSection";
 import { ProjectsSection } from "../sections/ProjectsSection";
+import { WritingSection } from "../sections/WritingSection";
 
 export function PortfolioPage() {
   return (
@@ -29,6 +31,7 @@ export function PortfolioPage() {
         <ExperienceSection timeline={timeline} />
         <ProjectsSection projects={projects} />
         <AchievementsSection achievements={achievements} />
+        <WritingSection posts={writing} />
         <AboutSection profile={profile} skills={skills} hobbies={hobbies} />
       </main>
       <ContactSection profile={profile} />

@@ -5,7 +5,7 @@ import { Reveal } from "../motion/Reveal";
 export function AboutSection({ profile, skills, hobbies }) {
   return (
     <section className="content-section about-section" id="about" aria-labelledby="about-title">
-      <SectionHeading id="about-title" number="04">A little about me</SectionHeading>
+      <SectionHeading id="about-title" number="05">A little about me</SectionHeading>
       <div className="about-intro">
         <p className="about-copy">I build reliable backend systems and practical AI tools that solve real business problems. My work at <a className="inline-link" href={profile.odoo} target="_blank" rel="noreferrer">Odoo</a> spans accounting, invoicing, and automation, with a focus on useful, maintainable software.</p>
         <p className="profile-location"><MapPin size={18} aria-hidden="true" />{profile.location}</p>

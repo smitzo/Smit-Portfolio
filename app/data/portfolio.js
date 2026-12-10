@@ -36,6 +36,7 @@ export const profile = {
 export const navItems = [
   ["Experience", "#experience"],
   ["Work", "#projects"],
+  ["Writing", "#writing"],
   ["About", "#about"],
   ["Contact", "#contact"],
 ];
@@ -440,6 +441,28 @@ export const achievements = orderedCards([
     platform: "Instagram",
   },
 ]);
+
+// Drafted technical posts. Add href once a post is published to turn its card into a link.
+export const writing = [
+  {
+    topic: "ERP fundamentals",
+    title: "What Is an ERP? Ask the Bakery That Delivered 18 Loaves",
+    summary:
+      "One sale at a small bakery, followed through stock, receivables and accounting, to show what an ERP actually keeps track of.",
+  },
+  {
+    topic: "Accounting localisation",
+    title: "What I Do as an Odoo Developer, Explained With One PDF",
+    summary:
+      "Trusted timestamps for Japanese accounting evidence: which bytes to keep, whose clock to trust, and what to say when the authority goes quiet.",
+  },
+  {
+    topic: "Odoo architecture",
+    title: "How Odoo Apps Share Data Without Making You Type It Twice",
+    summary:
+      "How a sales order and its invoice refer to the same customer and product, yet still lead separate lives.",
+  },
+];
 
 export const skills = [
   {

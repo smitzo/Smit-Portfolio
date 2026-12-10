@@ -10,6 +10,10 @@ export function SectionGraphic({ kind }) {
         <rect className="graphic-frame" x="15" y="7" width="70" height="42" rx="5" />
         <path d="M15 18H85M23 12.5H25M30 12.5H32M37 12.5H39" />
         <path className="graphic-code" d="M39 27L31 33L39 39M61 27L69 33L61 39M54 25L47 41" />
+      </> : kind === "writing" ? <>
+        <path className="graphic-frame" d="M24 6H62L76 20V48H24Z" />
+        <path d="M62 6V20H76" />
+        <path className="graphic-code" d="M32 27H66M32 34H66M32 41H54" />
       </> : kind === "achievements" ? <>
         <g className="graphic-medal">
           <path d="M37 7L49 26L61 7M27 7H39L50 24L61 7H73L57 34H43Z" />
