@@ -1,5 +1,5 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import { GithubLogo } from "../ui/BrandLogos";
+import { ArrowDownRight, ArrowUpRight, FileText } from "lucide-react";
+import { GithubLogo, LinkedInLogo } from "../ui/BrandLogos";
 import { HeroScene } from "../visuals/HeroScene";
 
 export function HeroSection({ profile }) {
@@ -8,14 +8,14 @@ export function HeroSection({ profile }) {
       <div className="hero-copy">
         <p className="hero-eyebrow">
           <span className="status-dot" aria-hidden="true" />
-          Software Developer / Backend &amp; AI
+          Backend &amp; AI Engineer / Odoo R&amp;D
         </p>
         <h1 id="hero-title">
           Smit Joshi<span>.</span>
         </h1>
-        <p className="hero-statement">Backend engineering.<br />AI that does useful work.</p>
+        <p className="hero-statement">Backend systems that hold up.<br />AI that does useful work.</p>
         <p className="hero-description">
-          I build the systems behind useful software. Currently at{" "}
+          I build the systems behind useful software. At{" "}
           <a
             className="inline-link"
             href={profile.odoo}
@@ -24,8 +24,15 @@ export function HeroSection({ profile }) {
           >
             Odoo
           </a>
-          , working on accounting, invoicing, and automation.
+          , I ship accounting localisation: RFC 3161 timestamping for Japan
+          and B2G e-invoicing for Greece. On my own time I build LangGraph
+          agents that keep deterministic checks in charge.
         </p>
+        <ul className="hero-stack" aria-label="Core stack">
+          {["Python", "FastAPI", "Django", "PostgreSQL", "LangGraph"].map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
         <div className="hero-actions">
           <a className="button" href="#projects">
             Explore my work
@@ -41,8 +48,24 @@ export function HeroSection({ profile }) {
             GitHub
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
+          <a
+            className="button button-outline"
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <LinkedInLogo size={16} />
+            LinkedIn
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+          {profile.resumeHref ? (
+            <a className="button button-outline" href={profile.resumeHref} target="_blank" rel="noreferrer">
+              <FileText size={16} aria-hidden="true" />
+              Résumé
+            </a>
+          ) : null}
         </div>
-        <p className="hero-location">Gandhinagar, India</p>
+        <p className="hero-location">{profile.location}</p>
       </div>
       <HeroScene />
     </section>

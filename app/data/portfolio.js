@@ -29,6 +29,8 @@ export const profile = {
   github: "https://github.com/smitzo",
   odooGithub: "https://github.com/smjo-odoo",
   odoo: "https://www.odoo.com",
+  // Set to a file in public/, for example "/smit-joshi-resume.pdf", to show the Résumé button.
+  resumeHref: "",
 };
 
 export const navItems = [
