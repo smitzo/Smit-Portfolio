@@ -38,59 +38,22 @@ export const navItems = [
   ["Contact", "#contact"],
 ];
 
-// Projects and achievements use the same order field. Lower numbers appear first.
-// Leave gaps to move one card between two others, or set order to null to hide it.
+// Lower order numbers appear first. Leave gaps to move one card between two others.
+// Achievements are hidden by setting order to null.
 function orderedCards(cards) {
   return cards
     .filter((card) => Number.isFinite(card.order))
     .sort((a, b) => a.order - b.order);
 }
 
+// Project cards are ordered for AI and backend engineering roles.
+//   showProject: false  removes the card entirely.
+//   showDemo: false     keeps the card and source link but hides an unreliable live demo.
 export const projectCatalog = {
-  databoom: {
-    order: 30,
-    title: "DataBoom",
-    icon: Network,
-    eyebrow: "Synthetic data platform",
-    status: "Active build",
-    state: "progress",
-    accent: "#6d5dfc",
-    githubHref: "https://github.com/smitzo/DataBoom",
-    description:
-      "A synthetic data platform for relational, document, and graph datasets. It preserves keys and relationships, supports deterministic runs and validation, and keeps AI-assisted plans reviewable before generation.",
-    tags: ["Python", "FastAPI", "PostgreSQL", "Next.js", "LLM workflows"],
-  },
-  urlShortener: {
-    order: 70,
-    title: "URL Shortener",
-    icon: Link2,
-    eyebrow: "Production-minded link service",
-    status: "Active build",
-    state: "progress",
-    accent: "#0c8ea0",
-    githubHref: "https://github.com/smitzo/URL-Shortner",
-    description:
-      "A full-stack URL shortener with custom codes, safe-target checks, protected click analytics, CSV exports, audit history, rate limits, and a Dockerized PostgreSQL runtime.",
-    tags: ["Node.js", "Express", "TypeScript", "Prisma", "PostgreSQL"],
-  },
-  fuelUp: {
-    order: 50,
-    title: "Fuel Up",
-    icon: Fuel,
-    eyebrow: "Fuel and route planner",
-    status: "Shipped",
-    state: "completed",
-    accent: "#c16b2f",
-    githubHref: "https://github.com/smitzo/FuelUp",
-    liveHref: "https://fuel-up-sigma.vercel.app/",
-    screenshot: "/project-screenshots/fuel-up.png",
-    screenshotAlt: "Fuel Up route-planning interface",
-    description:
-      "A route planner for U.S. truckers that compares routes and recommends fuel stops using station prices, vehicle range, and trip constraints, with Redis caching and map visualization.",
-    tags: ["Django", "Next.js", "TypeScript", "Redis", "Docker"],
-  },
   financeAgent: {
     order: 10,
+    showProject: true,
+    showDemo: true,
     title: "Finance Agent",
     icon: Bot,
     eyebrow: "Freight-bill validation",
@@ -106,24 +69,74 @@ export const projectCatalog = {
       "A multi-tenant finance platform for validating carrier bills against contracts, shipments, and bills of lading through deterministic checks and audit-friendly workflows.",
     tags: ["FastAPI", "PostgreSQL", "LangGraph", "Neo4j", "Python"],
   },
-  clipboard: {
-    order: 60,
-    title: "Clipboard",
-    icon: ShieldCheck,
-    eyebrow: "Cross-device text sharing",
-    status: "Live",
+  claimProcessor: {
+    order: 20,
+    showProject: true,
+    showDemo: true,
+    title: "Mediclaim OS",
+    icon: FileJson2,
+    eyebrow: "Document automation",
+    status: "Delivered",
     state: "completed",
-    accent: "#3478c9",
-    githubHref: "https://github.com/smitzo/clipboard",
-    liveHref: "https://clipboard-theta-eight.vercel.app",
-    screenshot: "/project-screenshots/clipboard-v2.png",
-    screenshotAlt: "Clipboard deployed room-sharing interface",
+    accent: "#7654b4",
+    githubHref: "https://github.com/smitzo/Document-Processor",
+    liveHref: "",
     description:
-      "A temporary-room clipboard for moving text between devices. Room IDs and QR codes make joining quick, while participants can copy, update, or delete shared content.",
-    tags: ["Node.js", "React", "WebSockets"],
+      "A medical-claim PDF service that classifies pages, routes relevant content through dedicated extraction steps, and returns one structured JSON response.",
+    tags: ["FastAPI", "LangGraph", "Python"],
+  },
+  databoom: {
+    order: 30,
+    showProject: true,
+    showDemo: true,
+    title: "DataBoom",
+    icon: Network,
+    eyebrow: "Synthetic data platform",
+    status: "Active build",
+    state: "progress",
+    accent: "#6d5dfc",
+    githubHref: "https://github.com/smitzo/DataBoom",
+    description:
+      "A synthetic data platform for relational, document, and graph datasets. It preserves keys and relationships, supports deterministic runs and validation, and keeps AI-assisted plans reviewable before generation.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "Next.js", "LLM workflows"],
+  },
+  urlShortener: {
+    order: 40,
+    showProject: true,
+    showDemo: true,
+    title: "URL Shortener",
+    icon: Link2,
+    eyebrow: "Production-minded link service",
+    status: "Active build",
+    state: "progress",
+    accent: "#0c8ea0",
+    githubHref: "https://github.com/smitzo/URL-Shortner",
+    description:
+      "A full-stack URL shortener with custom codes, safe-target checks, protected click analytics, CSV exports, audit history, rate limits, and a Dockerized PostgreSQL runtime.",
+    tags: ["Node.js", "Express", "TypeScript", "Prisma", "PostgreSQL"],
+  },
+  fuelUp: {
+    order: 50,
+    showProject: true,
+    showDemo: false,
+    title: "Fuel Up",
+    icon: Fuel,
+    eyebrow: "Fuel and route planner",
+    status: "Shipped",
+    state: "completed",
+    accent: "#c16b2f",
+    githubHref: "https://github.com/smitzo/FuelUp",
+    liveHref: "https://fuel-up-sigma.vercel.app/",
+    screenshot: "/project-screenshots/fuel-up.png",
+    screenshotAlt: "Fuel Up route-planning interface",
+    description:
+      "A route planner for U.S. truckers that compares routes and recommends fuel stops using station prices, vehicle range, and trip constraints, with Redis caching and map visualization.",
+    tags: ["Django", "Next.js", "TypeScript", "Redis", "Docker"],
   },
   employeeAnalytics: {
-    order: 40,
+    order: 60,
+    showProject: true,
+    showDemo: true,
     title: "Workpulse",
     icon: BarChart3,
     eyebrow: "Operational reporting",
@@ -138,23 +151,28 @@ export const projectCatalog = {
       "An analytics application for exploring employee performance data through filters, drill-down views, and reporting flows built around structured spreadsheets.",
     tags: ["Django", "Next.js", "PostgreSQL", "Python"],
   },
-  claimProcessor: {
-    order: 20,
-    title: "Mediclaim OS",
-    icon: FileJson2,
-    eyebrow: "Document automation",
-    status: "Delivered",
+  clipboard: {
+    order: 70,
+    showProject: true,
+    showDemo: true,
+    title: "Clipboard",
+    icon: ShieldCheck,
+    eyebrow: "Cross-device text sharing",
+    status: "Live",
     state: "completed",
-    accent: "#7654b4",
-    githubHref: "https://github.com/smitzo/Document-Processor",
-    liveHref: "",
+    accent: "#3478c9",
+    githubHref: "https://github.com/smitzo/clipboard",
+    liveHref: "https://clipboard-theta-eight.vercel.app",
+    screenshot: "/project-screenshots/clipboard-v2.png",
+    screenshotAlt: "Clipboard deployed room-sharing interface",
     description:
-      "A medical-claim PDF service that classifies pages, routes relevant content through dedicated extraction steps, and returns one structured JSON response.",
-    tags: ["FastAPI", "LangGraph", "Python"],
+      "A temporary-room clipboard for moving text between devices. Room IDs and QR codes make joining quick, while participants can copy, update, or delete shared content.",
+    tags: ["Node.js", "React", "WebSockets"],
   },
-
   paintCostAnalytics: {
-    order: null,
+    order: 80,
+    showProject: false,
+    showDemo: true,
     title: "Paint Cost Analytics Tool",
     icon: BarChart3,
     eyebrow: "Manufacturing analytics",
@@ -167,7 +185,9 @@ export const projectCatalog = {
     tags: ["Python", "Pandas", "openpyxl", "Tkinter"],
   },
   navijob: {
-    order: null,
+    order: 90,
+    showProject: false,
+    showDemo: true,
     title: "Navijob",
     icon: BriefcaseBusiness,
     eyebrow: "Job platform",
@@ -181,7 +201,13 @@ export const projectCatalog = {
 };
 
 export const projects = orderedCards(
-  Object.entries(projectCatalog).map(([id, project]) => ({ id, ...project })),
+  Object.entries(projectCatalog)
+    .filter(([, project]) => project.showProject !== false)
+    .map(([id, project]) => ({
+      id,
+      ...project,
+      liveHref: project.showDemo === false ? "" : project.liveHref,
+    })),
 );
 
 export const timeline = [
