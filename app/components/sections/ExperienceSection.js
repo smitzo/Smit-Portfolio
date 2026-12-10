@@ -35,27 +35,34 @@ export function ExperienceSection({ timeline }) {
                 </div>
                 <p className="experience-description">{item.description}</p>
                 {item.highlights?.length ? (
-                  <ul className="experience-highlights" aria-label={`Selected work at ${item.org}`}>
+                  <ul className="experience-highlight-chips" aria-label={`Key work at ${item.org}`}>
                     {item.highlights.map((highlight) => (
-                      <li className="experience-highlight" key={highlight.title}>
-                        <p className="highlight-label">{highlight.label}</p>
-                        <h4>{highlight.title}</h4>
-                        <p className="highlight-body">{highlight.body}</p>
-                        {highlight.details?.length ? (
-                          <ul className="highlight-details">
-                            {highlight.details.map((detail) => <li key={detail}>{detail}</li>)}
-                          </ul>
-                        ) : null}
-                        <ul className="tech-tags" aria-label={`${highlight.title} topics`}>
-                          {highlight.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                        </ul>
-                      </li>
+                      <li key={highlight.title}><span>{highlight.label}</span>{highlight.title}</li>
                     ))}
                   </ul>
                 ) : null}
                 <div className="experience-extras">
                   <details className="experience-details">
                     <summary>{education ? "Highlights & coursework" : "More about this role"}</summary>
+                    {item.highlights?.length ? (
+                      <ul className="experience-highlights" aria-label={`Selected work at ${item.org}`}>
+                        {item.highlights.map((highlight) => (
+                          <li className="experience-highlight" key={highlight.title}>
+                            <p className="highlight-label">{highlight.label}</p>
+                            <h4>{highlight.title}</h4>
+                            <p className="highlight-body">{highlight.body}</p>
+                            {highlight.details?.length ? (
+                              <ul className="highlight-details">
+                                {highlight.details.map((detail) => <li key={detail}>{detail}</li>)}
+                              </ul>
+                            ) : null}
+                            <ul className="tech-tags" aria-label={`${highlight.title} topics`}>
+                              {highlight.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                            </ul>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
                     {item.team ? <p className="experience-team">{item.team}</p> : null}
                     <Duration startDate={item.startDate} endDate={item.endDate} />
                     <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul>

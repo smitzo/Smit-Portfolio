@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { GithubLogo } from "../ui/BrandLogos";
 import { ProjectArtwork } from "./ProjectArtwork";
 import { MagicCard } from "../motion/MagicCard";
@@ -23,11 +23,12 @@ export function ProjectCard({ project, index }) {
       src={project.screenshot}
       alt={project.screenshotAlt}
       fill
-      sizes="(max-width: 760px) calc(100vw - 32px), calc(50vw - 40px)"
+      sizes="(max-width: 900px) calc(100vw - 32px), calc(50vw - 60px)"
     />
   ) : (
     <ProjectArtwork project={project} />
   );
+  const hasDetails = project.highlights?.length || project.flow?.length;
   return (
     <MagicCard
       className={`project-card project-${project.id}`}
@@ -40,7 +41,8 @@ export function ProjectCard({ project, index }) {
           href={href}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Open ${project.title} ${project.liveHref ? "live demo" : "source code"}`}
+          tabIndex={-1}
+          aria-hidden="true"
         >
           {preview}
         </a>
@@ -68,21 +70,42 @@ export function ProjectCard({ project, index }) {
           </span>
         </div>
         <p className="project-description">{project.description}</p>
-        {project.highlights?.length ? (
-          <ul className="project-highlights" aria-label={`${project.title} engineering highlights`}>
-            {project.highlights.map((highlight) => (
-              <li key={highlight}>
-                <Check size={16} aria-hidden="true" />
-                <span>{highlight}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
         <ul className="tech-tags" aria-label={`${project.title} technologies`}>
           {project.tags.map((tag) => (
             <li key={tag}>{tag}</li>
           ))}
         </ul>
+        {hasDetails ? (
+          <details className="project-more">
+            <summary>
+              How it&apos;s built
+              <ChevronDown size={16} aria-hidden="true" />
+            </summary>
+            {project.highlights?.length ? (
+              <ul className="project-highlights" aria-label={`${project.title} engineering highlights`}>
+                {project.highlights.map((highlight) => (
+                  <li key={highlight}>
+                    <Check size={16} aria-hidden="true" />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {project.flow?.length ? (
+              <div className="project-flow">
+                <p className="project-flow-label" id={`flow-${project.id}`}>How it works</p>
+                <ol aria-labelledby={`flow-${project.id}`}>
+                  {project.flow.map((step, stepIndex) => (
+                    <li key={step}>
+                      {stepIndex ? <ArrowRight size={14} aria-hidden="true" /> : null}
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
+          </details>
+        ) : null}
         <div className="project-actions">
           {project.githubHref ? (
             <a
@@ -109,19 +132,6 @@ export function ProjectCard({ project, index }) {
           ) : null}
         </div>
       </div>
-      {project.flow?.length ? (
-        <div className="project-flow">
-          <p className="project-flow-label" id={`flow-${project.id}`}>How it works</p>
-          <ol aria-labelledby={`flow-${project.id}`}>
-            {project.flow.map((step, stepIndex) => (
-              <li key={step}>
-                {stepIndex ? <ArrowRight size={14} aria-hidden="true" /> : null}
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      ) : null}
     </MagicCard>
   );
 }

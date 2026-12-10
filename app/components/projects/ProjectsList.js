@@ -13,10 +13,10 @@ export function ProjectsList({ projects }) {
       {remaining.length ? (
         <details className="more-projects">
           <summary>
-            <span className="more-projects-icon" aria-hidden="true"><Layers3 size={46} strokeWidth={1.2} /></span>
+            <span className="more-projects-icon" aria-hidden="true"><Layers3 size={24} strokeWidth={1.5} /></span>
             <span className="more-projects-copy">
-              <span className="when-closed">A few more things<br />I&apos;ve built.</span>
-              <span className="when-open">That&apos;s the<br />complete collection.</span>
+              <span className="when-closed">A few more things I&apos;ve built</span>
+              <span className="when-open">The complete collection</span>
             </span>
             <span className="more-projects-names">{remaining.map((project) => project.title).join(" / ")}</span>
             <span className="more-projects-action">
