@@ -97,8 +97,8 @@ export const projectCatalog = {
     accent: "#7654b4",
     githubHref: "https://github.com/smitzo/Mediclaim-OS",
     liveHref: "",
-    screenshot: "/project-screenshots/mediclaim-os.png",
-    screenshotAlt: "Mediclaim OS demo showing a sample claim and its extracted patient, discharge and bill data",
+    screenshot: "/project-screenshots/mediclaim-os-landing.png",
+    screenshotAlt: "Mediclaim OS landing page with a validated claim: classified pages, extracted fields and the itemised bill total",
     description:
       "Turns a medical-claim PDF into one validated JSON record covering patient identity, discharge summary and itemised bill.",
     highlights: [
@@ -155,8 +155,8 @@ export const projectCatalog = {
     state: "progress",
     accent: "#0c8ea0",
     githubHref: "https://github.com/smitzo/URL-Shortner",
-    screenshot: "/project-screenshots/url-shortener.png",
-    screenshotAlt: "URL Shortener QR code generator",
+    screenshot: "/project-screenshots/url-shortener-landing.png",
+    screenshotAlt: "URL Shortener landing page with a short link, click analytics and a QR code",
     description:
       "A short-link service with QR codes and click analytics, built with the abuse and security controls a public link service needs.",
     highlights: [
@@ -175,7 +175,7 @@ export const projectCatalog = {
   },
   fuelUp: {
     order: 50,
-    showProject: true,
+    showProject: false,
     showDemo: false,
     title: "Fuel Up",
     icon: Fuel,
@@ -207,8 +207,8 @@ export const projectCatalog = {
     accent: "#a14875",
     githubHref: "https://github.com/smitzo/Workpulse",
     liveHref: "https://employee-data-analytics-app.vercel.app/",
-    screenshot: "/project-screenshots/workpulse.png",
-    screenshotAlt: "Workpulse admin dashboard with KPIs and hours trend",
+    screenshot: "/project-screenshots/workpulse-landing.png",
+    screenshotAlt: "Workpulse landing page with the work-health score, KPIs and department hours",
     description:
       "An employee work-log, attendance and analytics dashboard with data scoped to admins, managers and employees.",
     highlights: [
@@ -229,8 +229,8 @@ export const projectCatalog = {
     accent: "#3478c9",
     githubHref: "https://github.com/smitzo/clipboard",
     liveHref: "https://clipboard-theta-eight.vercel.app",
-    screenshot: "/project-screenshots/clipboard.png",
-    screenshotAlt: "Clipboard room with shared text, room ID and QR code",
+    screenshot: "/project-screenshots/clipboard-landing.png",
+    screenshotAlt: "Clipboard landing page showing a room shared from a laptop to a phone by QR code",
     description:
       "Temporary encrypted rooms for moving text between devices, joined by room ID or QR code.",
     highlights: [
@@ -293,25 +293,25 @@ export const timeline = [
     description:
       "I build accounting localisation in Python: turning a country's invoicing and record-keeping rules into Odoo features that stay correct when networks, providers and users don't behave.",
     icon: BriefcaseBusiness,
-    highlights: [
-      {
-        label: "Japan",
-        title: "Trusted timestamps for scanned bills",
-        body: "Tamper-evident storage for scanned bills and receipts. Each original file is hashed and timestamped by an RFC 3161 authority, so an auditor can later prove those exact bytes existed at that time.",
-        details: [
-          "Originals are protected from edits; a corrected scan is linked to the version it replaces.",
-          "Timestamp requests are queued, so uploads finish while the authority works, and rate-limited calls are retried.",
-          "A token only counts when it matches the file's digest. If Odoo misses the authority's reply, it can recover the cached timestamp.",
-        ],
-        tags: ["RFC 3161", "SHA-256", "Job queue", "Python"],
-      },
-      {
-        label: "Greece",
-        title: "B2G e-invoicing",
-        body: "Implemented e-invoicing for Greek businesses that bill government customers, so their public-sector invoices are issued electronically from Odoo Accounting.",
-        tags: ["E-invoicing", "Localisation", "Odoo ORM"],
-      },
-    ],
+    // highlights: [
+    //   {
+    //     label: "Japan",
+    //     title: "Trusted timestamps for scanned bills",
+    //     body: "Tamper-evident storage for scanned bills and receipts. Each original file is hashed and timestamped by an RFC 3161 authority, so an auditor can later prove those exact bytes existed at that time.",
+    //     details: [
+    //       "Originals are protected from edits; a corrected scan is linked to the version it replaces.",
+    //       "Timestamp requests are queued, so uploads finish while the authority works, and rate-limited calls are retried.",
+    //       "A token only counts when it matches the file's digest. If Odoo misses the authority's reply, it can recover the cached timestamp.",
+    //     ],
+    //     tags: ["RFC 3161", "SHA-256", "Job queue", "Python"],
+    //   },
+    //   {
+    //     label: "Greece",
+    //     title: "B2G e-invoicing",
+    //     body: "Implemented e-invoicing for Greek businesses that bill government customers, so their public-sector invoices are issued electronically from Odoo Accounting.",
+    //     tags: ["E-invoicing", "Localisation", "Odoo ORM"],
+    //   },
+    // ],
     points: [
       "Build tax reports and accounting integrations with the Odoo ORM and REST APIs.",
       "Contribute tests, fixes and technical documentation across the accounting localisations.",
@@ -418,20 +418,20 @@ export const achievements = orderedCards([
     href: "https://www.linkedin.com/posts/smit-joshi-ab1062224_i-received-the-opportunity-of-having-a-1-share-7155177224197787649-4qfV/",
     action: "View iCreate experience",
   },
-  {
-    order: 40,
-    type: "recognition",
-    title: "Taking on the harder brief.",
-    quote: "The design held up all the way through.",
-    author: "Fifi",
-    attribution: "Founder, Maxed",
-    description:
-      "I chose the crypto tax brief for Maxed’s Founding Engineer interview. I wasn’t selected, but the founder recognised my domain-aware design, edge-case testing, and attention to production reliability. That feedback is a milestone I’m proud of.",
-    highlights: ["Edge cases first", "Extensible design", "Production reliability"],
-    postId: "2095768795310960886",
-    postUrl: "https://x.com/smitjoshi28/status/2095768795310960886",
-    image: "/achievements/maxed-founder-feedback.png",
-  },
+  // {
+  //   order: 40,
+  //   type: "recognition",
+  //   title: "Taking on the harder brief.",
+  //   quote: "The design held up all the way through.",
+  //   author: "Fifi",
+  //   attribution: "Founder, Maxed",
+  //   description:
+  //     "I chose the crypto tax brief for Maxed’s Founding Engineer interview. I wasn’t selected, but the founder recognised my domain-aware design, edge-case testing, and attention to production reliability. That feedback is a milestone I’m proud of.",
+  //   highlights: ["Edge cases first", "Extensible design", "Production reliability"],
+  //   postId: "2095768795310960886",
+  //   postUrl: "https://x.com/smitjoshi28/status/2095768795310960886",
+  //   image: "/achievements/maxed-founder-feedback.png",
+  // },
   {
     order: 50,
     year: "2023",

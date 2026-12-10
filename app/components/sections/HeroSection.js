@@ -15,7 +15,7 @@ export function HeroSection({ profile }) {
         </h1>
         <p className="hero-statement">Backend systems that hold up.<br />AI that does useful work.</p>
         <p className="hero-description">
-          I build the systems behind useful software. At{" "}
+          At{" "}
           <a
             className="inline-link"
             href={profile.odoo}
@@ -24,9 +24,8 @@ export function HeroSection({ profile }) {
           >
             Odoo
           </a>
-          , I ship accounting localisation: RFC 3161 timestamping for Japan
-          and B2G e-invoicing for Greece. On my own time I build LangGraph
-          agents that keep deterministic checks in charge.
+          , I ship accounting and invoicing solutions.
+            As my side quest, I build useful agents
         </p>
         <ul className="hero-stack" aria-label="Core stack">
           {["Python", "FastAPI", "Django", "PostgreSQL", "LangGraph"].map((item) => (

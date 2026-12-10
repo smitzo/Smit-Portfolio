@@ -1,0 +1,152 @@
+{
+  "base_commit": "200bf79859e34c9550ad92f33c388d4247d453f9",
+  "created_at": "2026-11-04T10:43:43.529688+00:00",
+  "patch_sha256": "16f0ffecf2231c882d4313562a431b34c680a31a5f66d768a783c8147b505690",
+  "tracked_paths": [
+    "app/components/layout/PortfolioPage.js",
+    "app/components/layout/SiteHeader.js",
+    "app/components/projects/KanbanBoard.js",
+    "app/components/projects/KanbanCard.js",
+    "app/components/sections/AchievementsSection.js",
+    "app/components/sections/ContactSection.js",
+    "app/components/sections/HeroSection.js",
+    "app/components/sections/HobbiesSection.js",
+    "app/components/sections/StackSection.js",
+    "app/components/sections/TimelineSection.js",
+    "app/components/ui/ThemeToggle.js",
+    "app/components/visuals/HeroSystemGraphic.js",
+    "app/data/portfolio.js",
+    "app/globals.css",
+    "app/icon.svg",
+    "app/layout.js",
+    "eslint.config.mjs",
+    "next.config.mjs"
+  ],
+  "added_paths": [
+    "app/components/projects/ProjectCard.js",
+    "app/components/projects/ProjectsList.js",
+    "app/components/sections/ExperienceSection.js",
+    "app/components/sections/ProjectsSection.js",
+    "app/components/ui/Duration.js",
+    "app/components/ui/SectionHeading.js",
+    "app/fonts/OFL.txt",
+    "app/fonts/Quicksand.ttf",
+    "public/illustrations/developer-world.png",
+    "public/illustrations/world-backdrop.png"
+  ],
+  "files": {
+    "app/components/layout/PortfolioPage.js": {
+      "exists": true,
+      "sha256": "8100cf4bbc92df52aa40b82b75ad1b9c64f28e3305bbde1c25bb2b43ead499f3"
+    },
+    "app/components/layout/SiteHeader.js": {
+      "exists": true,
+      "sha256": "b46424592c25763aff738c8bd6422266890120efb84bc5ab7bb4b023573f3f35"
+    },
+    "app/components/projects/KanbanBoard.js": {
+      "exists": false,
+      "sha256": null
+    },
+    "app/components/projects/KanbanCard.js": {
+      "exists": false,
+      "sha256": null
+    },
+    "app/components/sections/AchievementsSection.js": {
+      "exists": true,
+      "sha256": "cb96915c7d329317a6ca83e7a19b532f766140c15bc31539a107c591c1a7bf32"
+    },
+    "app/components/sections/ContactSection.js": {
+      "exists": true,
+      "sha256": "08be4ffa622df6cf2fd1c594ec0b3a0b6647c460d2e04d3c67db154f6dd425a0"
+    },
+    "app/components/sections/HeroSection.js": {
+      "exists": true,
+      "sha256": "320957e18a2bc97416ccce473a101eeeff2f3078843dceaf207a94f5774272e3"
+    },
+    "app/components/sections/HobbiesSection.js": {
+      "exists": true,
+      "sha256": "e1c11f4ce9a06ddc1d22f6b1f7d269fa975f8c9d50c93f85b06a56f12a6b6a6c"
+    },
+    "app/components/sections/StackSection.js": {
+      "exists": true,
+      "sha256": "44db62d0436715881b96f66d45177281f76a344094f87b658d0dfb92a0cda4a2"
+    },
+    "app/components/sections/TimelineSection.js": {
+      "exists": false,
+      "sha256": null
+    },
+    "app/components/ui/ThemeToggle.js": {
+      "exists": false,
+      "sha256": null
+    },
+    "app/components/visuals/HeroSystemGraphic.js": {
+      "exists": false,
+      "sha256": null
+    },
+    "app/data/portfolio.js": {
+      "exists": true,
+      "sha256": "2f4a82722b6dd71063f5498f9cbf5e6d84836bde35d37fbd75c5fdb6327e9171"
+    },
+    "app/globals.css": {
+      "exists": true,
+      "sha256": "b1d840e22e28100d8c74cfd1a926ae0dc8848c2c364fa165563156e972597b70"
+    },
+    "app/icon.svg": {
+      "exists": true,
+      "sha256": "0bf62213b474273b9dd1d40526f1eb8b85f90bff1f2ba77fd56fcfdbe21df44f"
+    },
+    "app/layout.js": {
+      "exists": true,
+      "sha256": "7332ffe00b1cd84864d70535aae5bba6a515fbc42c5c0b598abb52fcd8914c6e"
+    },
+    "eslint.config.mjs": {
+      "exists": true,
+      "sha256": "7fe6da0e1e47e3d3e6316d411c01ead8aaa6241ff167e909a083dd8e8bc49a17"
+    },
+    "next.config.mjs": {
+      "exists": true,
+      "sha256": "f5a4f75a955a9a23e3a9c0007f706e6843fe71a8cdae42b5d1c61b16c95e7b7f"
+    },
+    "app/components/projects/ProjectCard.js": {
+      "exists": true,
+      "sha256": "32776ef909cfcc3bf4ba761980bf001ede1cd1390df7a84525920ac21458e7fd"
+    },
+    "app/components/projects/ProjectsList.js": {
+      "exists": true,
+      "sha256": "b779335469833741af4245744449ab7f78b80e2f6ca793b10157735a2ad9f576"
+    },
+    "app/components/sections/ExperienceSection.js": {
+      "exists": true,
+      "sha256": "fc8f36e7b2922466c712de230386cc2c302444023f1541df96d39f91fe10ae9b"
+    },
+    "app/components/sections/ProjectsSection.js": {
+      "exists": true,
+      "sha256": "44729506a8c1d750935f42a6919b07f5f7121f345fca0a753fbeaa841847092d"
+    },
+    "app/components/ui/Duration.js": {
+      "exists": true,
+      "sha256": "4cc508e0368a35bc754ccc1dc4b2421368c1ef75c19b1ba6601f4dc852a1bef4"
+    },
+    "app/components/ui/SectionHeading.js": {
+      "exists": true,
+      "sha256": "1db55a85933febbadc31ab3de29b2481e9e5ded5fd45ea51112143bade05a0d9"
+    },
+    "app/fonts/OFL.txt": {
+      "exists": true,
+      "sha256": "14d28541780d90f6577bb7abcc6f005bf6969614294e75c82abb8758a696ad46"
+    },
+    "app/fonts/Quicksand.ttf": {
+      "exists": true,
+      "sha256": "39c9b64223561f56aaff6062a6f04063c4fc86809ad6768722c06614d977e1cc"
+    },
+    "public/illustrations/developer-world.png": {
+      "exists": true,
+      "sha256": "db5348b56b4dcf16064c4a216e9e5cd53654e09b94ab5bc070d6ee962c672c96"
+    },
+    "public/illustrations/world-backdrop.png": {
+      "exists": true,
+      "sha256": "636c16850872262d63de6b246f56c75aa9eff67aab8c20d01c41d8e454df9ee8"
+    }
+  },
+  "verification": "Patch applied to a disposable export of the base revision; every changed/new file matched its SHA-256 and all deletions matched."
+}

@@ -39,7 +39,7 @@ export default function RootLayout({ children }) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(() => { let theme = "light"; try { const saved = localStorage.getItem("portfolio-theme"); theme = saved === "light" || saved === "dark" ? saved : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } catch {} document.documentElement.dataset.theme = theme; })();`,
+            __html: `(() => { let theme = "dark"; try { const saved = localStorage.getItem("portfolio-theme"); theme = saved === "light" || saved === "dark" ? saved : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } catch {} document.documentElement.dataset.theme = theme; })();`,
           }}
         />
       </head>
