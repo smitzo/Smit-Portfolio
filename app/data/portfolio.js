@@ -97,6 +97,8 @@ export const projectCatalog = {
     accent: "#7654b4",
     githubHref: "https://github.com/smitzo/Mediclaim-OS",
     liveHref: "",
+    screenshot: "/project-screenshots/mediclaim-os.png",
+    screenshotAlt: "Mediclaim OS demo showing a sample claim and its extracted patient, discharge and bill data",
     description:
       "Turns a medical-claim PDF into one validated JSON record covering patient identity, discharge summary and itemised bill.",
     highlights: [
@@ -124,6 +126,8 @@ export const projectCatalog = {
     state: "progress",
     accent: "#6d5dfc",
     githubHref: "https://github.com/smitzo/DataBoom",
+    screenshot: "/project-screenshots/databoom.png",
+    screenshotAlt: "DataBoom landing page with a synthetic data run dashboard",
     description:
       "Generates synthetic relational, document and graph datasets from PostgreSQL schemas, so teams can test on realistic data instead of production copies.",
     highlights: [
@@ -151,6 +155,8 @@ export const projectCatalog = {
     state: "progress",
     accent: "#0c8ea0",
     githubHref: "https://github.com/smitzo/URL-Shortner",
+    screenshot: "/project-screenshots/url-shortener.png",
+    screenshotAlt: "URL Shortener QR code generator",
     description:
       "A short-link service with QR codes and click analytics, built with the abuse and security controls a public link service needs.",
     highlights: [
@@ -202,7 +208,7 @@ export const projectCatalog = {
     githubHref: "https://github.com/smitzo/Workpulse",
     liveHref: "https://employee-data-analytics-app.vercel.app/",
     screenshot: "/project-screenshots/workpulse.png",
-    screenshotAlt: "Workpulse demo admin dashboard",
+    screenshotAlt: "Workpulse admin dashboard with KPIs and hours trend",
     description:
       "An employee work-log, attendance and analytics dashboard with data scoped to admins, managers and employees.",
     highlights: [
@@ -223,8 +229,8 @@ export const projectCatalog = {
     accent: "#3478c9",
     githubHref: "https://github.com/smitzo/clipboard",
     liveHref: "https://clipboard-theta-eight.vercel.app",
-    screenshot: "/project-screenshots/clipboard-v2.png",
-    screenshotAlt: "Clipboard deployed room-sharing interface",
+    screenshot: "/project-screenshots/clipboard.png",
+    screenshotAlt: "Clipboard room with shared text, room ID and QR code",
     description:
       "Temporary encrypted rooms for moving text between devices, joined by room ID or QR code.",
     highlights: [
