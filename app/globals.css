@@ -651,6 +651,12 @@ svg { flex-shrink: 0; }
 .prose blockquote p { color: inherit; }
 .prose hr { height: 1px; border: 0; background: var(--rule); margin-block: 2em; }
 .prose img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
+/* Diagrams are drawn on white; keep that ground in dark mode so their colours stay true. */
+.post-figure { margin-inline: 0; margin-block: 1.8em; }
+.prose > .post-figure { margin-top: 1.8em; }
+.post-figure img { display: block; width: 100%; background: #fff; }
+.post-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 0.9em; line-height: 1.55; }
+.post-figure figcaption em { font-style: normal; }
 .prose :not(pre) > code { padding: 1px 6px; border: 1px solid var(--rule); border-radius: 5px; background: var(--soft); font-family: var(--mono); font-size: 0.88em; }
 .table-scroll { overflow-x: auto; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
