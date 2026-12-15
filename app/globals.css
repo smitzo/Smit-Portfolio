@@ -276,7 +276,24 @@ svg { flex-shrink: 0; }
 .project-artwork { display: block; width: 100%; height: 100%; font-family: var(--sans); }
 .project-artwork text { font-size: var(--text-body); }
 .project-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; padding-inline: 4px; }
-.project-walkthrough { width: 100%; height: 100%; object-fit: contain; background: var(--soft); }
+.project-walkthrough { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: contain; background: #0b0f14; }
+/* Preview follows the copy in DOM order (title first for Tab and screen readers) but sits on top. */
+.project-card { position: relative; }
+.project-card > .project-preview { order: -1; }
+/* The title link stretches over the whole card; real controls sit above it. */
+.project-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 14px; }
+.project-link:focus-visible { outline: none; }
+.project-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+.project-more, .project-actions a, .project-play { position: relative; z-index: 2; }
+.project-card:hover .project-link { color: var(--accent); }
+.project-open { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--rule); border-radius: 999px; background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--ink); pointer-events: none; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.project-card:hover .project-open, .project-card:focus-within .project-open { border-color: var(--accent); background: var(--accent); color: var(--surface); }
+/* Play button: shown while the card is hovered or focused; always on touch screens. */
+.project-play { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 64px; height: 64px; padding-left: 4px; border: 2px solid var(--surface); border-radius: 999px; background: color-mix(in srgb, var(--surface) 94%, transparent); color: var(--ink); cursor: pointer; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 10px 28px rgb(0 0 0 / 0.35); transform: translate(-50%, -50%); opacity: 0; visibility: hidden; transition: opacity 150ms ease, visibility 0s linear 150ms, background-color 150ms ease; }
+.project-card:hover .project-play, .project-card:focus-within .project-play { opacity: 1; visibility: visible; transition: opacity 150ms ease, visibility 0s, background-color 150ms ease; }
+.project-play:hover { background: var(--accent); color: var(--surface); }
+@media (hover: none) { .project-play { opacity: 1; visibility: visible; transition: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .project-index { color: var(--accent); line-height: 1.4; }
 .project-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 8px; }
 .project-card h3 { font-size: var(--text-heading); }

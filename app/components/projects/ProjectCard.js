@@ -1,24 +1,14 @@
-import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { GithubLogo } from "../ui/BrandLogos";
+import Image from "next/image";
 import { ProjectArtwork } from "./ProjectArtwork";
+import { ProjectPreview } from "./ProjectPreview";
 import { MagicCard } from "../motion/MagicCard";
 
 export function ProjectCard({ project, index }) {
   const href = project.liveHref || project.githubHref;
-  // A recorded walkthrough stands in for a live demo that is unreliable or hidden.
-  const preview = project.walkthrough ? (
-    <video
-      className="project-walkthrough"
-      src={project.walkthrough.src}
-      poster={project.walkthrough.poster || project.screenshot}
-      controls
-      muted
-      playsInline
-      preload="none"
-      aria-label={`${project.title} walkthrough`}
-    />
-  ) : project.screenshot ? (
+  const destination = project.liveHref ? "open live demo" : "view source";
+  const cover = project.screenshot ? (
     <Image
       src={project.screenshot}
       alt={project.screenshotAlt}
@@ -35,20 +25,6 @@ export function ProjectCard({ project, index }) {
       id={`project-${project.id}`}
       delay={(index % 2) * 0.07}
     >
-      {href && !project.walkthrough ? (
-        <a
-          className="project-preview"
-          href={href}
-          target="_blank"
-          rel="noreferrer"
-          tabIndex={-1}
-          aria-hidden="true"
-        >
-          {preview}
-        </a>
-      ) : (
-        <div className="project-preview">{preview}</div>
-      )}
       <div className="project-copy">
         <p className="project-index">
           {String(index + 1).padStart(2, "0")} / {project.eyebrow}
@@ -56,8 +32,9 @@ export function ProjectCard({ project, index }) {
         <div className="project-heading">
           <h3>
             {href ? (
-              <a href={href} target="_blank" rel="noreferrer">
+              <a className="project-link" href={href} target="_blank" rel="noreferrer">
                 {project.title}
+                <span className="sr-only"> ({destination})</span>
               </a>
             ) : (
               project.title
@@ -120,18 +97,15 @@ export function ProjectCard({ project, index }) {
           ) : (
             <span className="project-private">Private project</span>
           )}
-          {project.liveHref ? (
-            <a
-              className="text-link"
-              href={project.liveHref}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Live demo <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          ) : null}
         </div>
       </div>
+      {/* After the copy in DOM order (title first for screen readers and Tab); shown on top by CSS order. */}
+      <ProjectPreview
+        title={project.title}
+        walkthrough={project.walkthrough}
+        cover={cover}
+        linked={Boolean(href)}
+      />
     </MagicCard>
   );
 }

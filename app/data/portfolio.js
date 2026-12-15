@@ -69,6 +69,10 @@ export const projectCatalog = {
     liveHref: "https://freightflow-ai-steel.vercel.app",
     screenshot: "/project-screenshots/finance-agent.png",
     screenshotAlt: "Finance Agent deployed landing page",
+    walkthrough: {
+      src: "/project-videos/finance-agent.mp4",
+      poster: "/project-videos/finance-agent.jpg",
+    },
     description:
       "A multi-tenant audit platform that checks carrier freight bills against contracts, shipments and bills of lading, then approves, disputes or escalates each bill.",
     highlights: [
@@ -99,6 +103,10 @@ export const projectCatalog = {
     liveHref: "",
     screenshot: "/project-screenshots/mediclaim-os-landing.png",
     screenshotAlt: "Mediclaim OS landing page with a validated claim: classified pages, extracted fields and the itemised bill total",
+    walkthrough: {
+      src: "/project-videos/mediclaim-os.mp4",
+      poster: "/project-videos/mediclaim-os.jpg",
+    },
     description:
       "Turns a medical-claim PDF into one validated JSON record covering patient identity, discharge summary and itemised bill.",
     highlights: [
