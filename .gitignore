@@ -51,6 +51,7 @@ openspec/
 VERCEL.md
 DEMO_SHOWCASE.md
 VALIDATION.md
+IMPROVEMENTS.md
 docs/images/demo-showcase-*
 
 # BEGIN shared local-artifact rules

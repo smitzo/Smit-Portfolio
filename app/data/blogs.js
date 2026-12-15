@@ -2,24 +2,30 @@
 // with the same title is added to content/blogs/.
 export const upcomingPosts = [
   {
-    category: "ERP fundamentals",
-    title: "What Is an ERP? Ask the Bakery That Delivered 18 Loaves",
+    category: "Developer infrastructure",
+    title: "One Fix, Many Versions: How the Forward-Port Bot Carries a Change",
     summary:
-      "One sale at a small bakery, followed through stock, receivables and accounting, to show what an ERP actually keeps track of.",
+      "How a merged fix is cherry-picked onto each newer Odoo version in turn, why each hop waits for CI, and what happens when a port conflicts.",
   },
   {
-    category: "Accounting localisation",
-    title: "What I Do as an Odoo Developer, Explained With One PDF",
+    category: "Developer infrastructure",
+    title: "Runbot: Scheduling Thousands of Test Builds Across a Fleet of Machines",
     summary:
-      "Trusted timestamps for Japanese accounting evidence: which bytes to keep, whose clock to trust, and what to say when the authority goes quiet.",
+      "Inside Odoo's CI scheduler: build hosts, slots, containers, and the processes that hand work out and collect the results.",
   },
   {
-    category: "Odoo architecture",
-    title: "How Odoo Apps Share Data Without Making You Type It Twice",
+    category: "Database upgrades",
+    title: "Upgrading a Live Database: Pre, Post and End Migration Scripts",
     summary:
-      "How a sales order and its invoice refer to the same customer and product, yet still lead separate lives.",
+      "How Odoo moves a customer's data to a new version: migration phases, helper utilities and the invariants they protect.",
+  },
+  {
+    category: "ORM internals",
+    title: "Why Looping Over Records Doesn't Run N Queries",
+    summary:
+      "Prefetching and the record cache in Odoo's ORM, and how a loop over a thousand records turns into a handful of SQL queries.",
   },
 ];
 
 export const blogIntro =
-  "Long-form notes on what I learn building accounting software at Odoo and AI systems on my own: ERP concepts, e-invoicing, localisation, and the engineering behind them.";
+  "Engineering dissections of how large systems are built, tested and run, starting with Odoo's own CI, merge bot and upgrade machinery, traced through the real source code with diagrams.";

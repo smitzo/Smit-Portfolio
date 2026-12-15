@@ -61,8 +61,8 @@ export const projectCatalog = {
     title: "Finance Agent",
     icon: Bot,
     eyebrow: "Agentic freight-bill audit",
-    status: "In progress",
-    state: "progress",
+    status: "Live",
+    state: "completed",
     featured: true,
     accent: "#337d5d",
     githubHref: "https://github.com/smitzo/Finance_Agent",
@@ -96,13 +96,13 @@ export const projectCatalog = {
     title: "Mediclaim OS",
     icon: FileJson2,
     eyebrow: "LLM document pipeline",
-    status: "Delivered",
+    status: "Live",
     state: "completed",
     accent: "#7654b4",
     githubHref: "https://github.com/smitzo/Mediclaim-OS",
-    liveHref: "",
+    liveHref: "https://mediclaim-os.vercel.app/",
     screenshot: "/project-screenshots/mediclaim-os-landing.png",
-    screenshotAlt: "Mediclaim OS landing page with a validated claim: classified pages, extracted fields and the itemised bill total",
+    screenshotAlt: "Mediclaim OS landing page: values read from a claim, each with its page number, beside the hospital bill",
     walkthrough: {
       src: "/project-videos/mediclaim-os.mp4",
       poster: "/project-videos/mediclaim-os.jpg",
@@ -301,25 +301,33 @@ export const timeline = [
     description:
       "I build accounting localisation in Python: turning a country's invoicing and record-keeping rules into Odoo features that stay correct when networks, providers and users don't behave.",
     icon: BriefcaseBusiness,
-    // highlights: [
-    //   {
-    //     label: "Japan",
-    //     title: "Trusted timestamps for scanned bills",
-    //     body: "Tamper-evident storage for scanned bills and receipts. Each original file is hashed and timestamped by an RFC 3161 authority, so an auditor can later prove those exact bytes existed at that time.",
-    //     details: [
-    //       "Originals are protected from edits; a corrected scan is linked to the version it replaces.",
-    //       "Timestamp requests are queued, so uploads finish while the authority works, and rate-limited calls are retried.",
-    //       "A token only counts when it matches the file's digest. If Odoo misses the authority's reply, it can recover the cached timestamp.",
-    //     ],
-    //     tags: ["RFC 3161", "SHA-256", "Job queue", "Python"],
-    //   },
-    //   {
-    //     label: "Greece",
-    //     title: "B2G e-invoicing",
-    //     body: "Implemented e-invoicing for Greek businesses that bill government customers, so their public-sector invoices are issued electronically from Odoo Accounting.",
-    //     tags: ["E-invoicing", "Localisation", "Odoo ORM"],
-    //   },
-    // ],
+    // Always visible; the first one leads and takes the wider column.
+    highlights: [
+      {
+        label: "Japan · In review",
+        title: "Trusted timestamps for accounting documents",
+        body: "Japanese law requires proof that a scanned bill has not changed. I'm building the Odoo module and the shared cloud service that timestamps documents for many customer databases through one rate-limited provider.",
+        details: [
+          "Fair scheduling: the database served least recently goes next, so one large batch cannot hold back everyone else.",
+          "Durable queue: requests are stored first, then sent at the provider's pace. Rate-limited calls wait and retry automatically.",
+          "Safe retries: resending a failed request reaches the same job, so a crash or lost reply never leaves a document with two timestamps.",
+          "Every timestamp's signature, certificate chain and revocation status is verified before it is accepted.",
+        ],
+        tags: ["Python", "PostgreSQL", "Job queue", "Fair scheduling", "RFC 3161"],
+      },
+      {
+        label: "Greece · Merged",
+        title: "E-invoicing for government customers",
+        body: "Implemented the Greek e-invoice format that businesses must use to bill the public sector through the Peppol network, with tests for invoices and credit notes.",
+        tags: ["Peppol", "UBL XML", "E-invoicing"],
+      },
+      {
+        label: "SQL · Merged",
+        title: "Leaner tax-usage queries",
+        body: "Rewrote the SQL that checks whether a tax is in use, so it filters records earlier across accounting, expenses, point of sale and purchase.",
+        tags: ["PostgreSQL", "Query tuning", "Odoo ORM"],
+      },
+    ],
     points: [
       "Build tax reports and accounting integrations with the Odoo ORM and REST APIs.",
       "Contribute tests, fixes and technical documentation across the accounting localisations.",
@@ -338,7 +346,7 @@ export const timeline = [
       "Backend-supported analytics for spreadsheet-heavy operational teams.",
     icon: Handshake,
     points: [
-      "Built an employee management and analytics for a manufacturing firm",
+      "Built an employee management and analytics app for a manufacturing firm",
       "Built a paint-cost and profitability reporting tool for a manufacturing firm",
     ],
   },

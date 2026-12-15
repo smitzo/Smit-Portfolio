@@ -15,7 +15,7 @@ export function HeroSection({ profile }) {
         </h1>
         <p className="hero-statement">Backend systems that hold up.<br />AI that does useful work.</p>
         <p className="hero-description">
-          At{" "}
+          I build e-invoicing and tax systems at{" "}
           <a
             className="inline-link"
             href={profile.odoo}
@@ -24,8 +24,7 @@ export function HeroSection({ profile }) {
           >
             Odoo
           </a>
-          , I ship accounting and invoicing solutions.
-            As my side quest, I build useful agents
+          , and AI tools where rules decide first and every answer can be checked.
         </p>
         <ul className="hero-stack" aria-label="Core stack">
           {["Python", "FastAPI", "Django", "PostgreSQL", "LangGraph"].map((item) => (

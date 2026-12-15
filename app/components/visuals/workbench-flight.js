@@ -27,6 +27,7 @@ export function createWorkbenchFlight(world, cube, material) {
     mesh.position.set(x, y, z);
     mesh.scale.set(w, h, d);
     mesh.castShadow = true;
+    mesh.userData.part = "launch";
     rocket.add(mesh);
     return mesh;
   }
@@ -74,7 +75,7 @@ export function createWorkbenchFlight(world, cube, material) {
   }));
   world.add(sprite);
 
-  function update(seconds, reduced) {
+  function update(seconds, reduced, hideSprite = false) {
     const cycle = Math.max(0, seconds) % cycleSeconds;
     const outbound = Math.floor(Math.max(0, seconds) / cycleSeconds) % 2 === 0;
     const t = reduced ? 0 : THREE.MathUtils.clamp((cycle - ignition) / flightSeconds, 0, 1);
@@ -84,7 +85,7 @@ export function createWorkbenchFlight(world, cube, material) {
     positionOnArc(rocket.position, t, reduced || outbound);
     rocket.rotation.z = (outbound ? -1 : 1) * arc * 0.55;
     rocket.rotation.x = arc * 0.12;
-    sprite.visible = reduced || (seconds >= 0 && cycle >= ignition - 0.45 && cycle < ignition + flightSeconds + 0.65);
+    sprite.visible = !hideSprite && (reduced || (seconds >= 0 && cycle >= ignition - 0.45 && cycle < ignition + flightSeconds + 0.65));
     trail.visible = !reduced && t > 0 && t < 1;
     if (trail.visible) {
       for (let j = 0; j < trail.count; j++) {
@@ -108,5 +109,5 @@ export function createWorkbenchFlight(world, cube, material) {
     sprite.dispose();
     spriteMaterial.dispose();
   }
-  return { update, dispose };
+  return { update, dispose, cycleSeconds, ignition, meshes: [...rocket.children], position: rocket.position };
 }

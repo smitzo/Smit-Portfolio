@@ -1,50 +1,47 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const actions = [
+  ["crash", "Crash server"],
+  ["launch", "Launch rocket"],
+  ["wave", "Say hi"],
+];
 
 export function DeveloperWorkbench() {
   const host = useRef(null);
+  const scene = useRef(null);
+  const [ready, setReady] = useState(false);
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
     const element = host.current;
     if (!element) return;
-    let dispose = () => {};
     let cancelled = false;
     import("./workbench-scene")
       .then(({ createWorkbench }) => {
         if (cancelled) return;
-        dispose = createWorkbench(element);
+        scene.current = createWorkbench(element, { onStatus: setStatus });
+        setReady(Boolean(scene.current));
       })
       .catch(() => {
         // The static workbench remains visible if WebGL or its chunk is unavailable.
       });
     return () => {
       cancelled = true;
-      dispose();
+      scene.current?.dispose();
+      scene.current = null;
     };
   }, []);
 
   return (
-    <div
-      className="workbench"
-      aria-label="Block-built developer desk with a programmer, a server rack, and a miniature rocket"
-    >
-      <div className="workbench-label">
-        <span className="status-dot" />
-        <span>Built one block at a time.</span>
-        <span aria-hidden="true"></span>
-      </div>
-      <div
-        className="workbench-stage"
-        ref={host}
-        tabIndex={0}
-        aria-label="Hover, focus, or tap to rebuild the desk and launch the brick rocket."
-      >
+    <div className="workbench">
+      <div className="workbench-stage" ref={host}>
         <svg
           className="workbench-fallback"
           viewBox="0 0 600 420"
           role="img"
-          aria-label="Developer workbench illustration"
+          aria-label="Block-built desk with a programmer, a server rack and a small rocket"
         >
           <path
             d="M80 300L300 390L540 280L320 190Z"
@@ -92,11 +89,14 @@ export function DeveloperWorkbench() {
           <path d="M198 280L235 294V335L198 321Z" fill="#273c31" />
         </svg>
       </div>
-      <div className="workbench-bottom">
+      <div className="workbench-controls" data-ready={ready}>
+        <p className="workbench-status" role="status">{status}</p>
+        <p className="workbench-hint" hidden={Boolean(status)}>Try clicking the server.</p>
         <div>
-          <span>Code. Connect. Build.</span>
+          {actions.map(([name, label]) => (
+            <button key={name} type="button" onClick={() => scene.current?.run(name)}>{label}</button>
+          ))}
         </div>
-        <span className="workbench-hint" aria-hidden="true"/>
       </div>
     </div>
   );

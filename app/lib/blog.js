@@ -33,7 +33,13 @@ function escapeHtml(text) {
   return text.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
 }
 
-async function renderMarkdown(markdown) {
+// Relative image paths (images/x.png or x.png) are served from public/blogs/<slug>/.
+function imageSource(href, slug) {
+  if (/^(https?:)?\/\//.test(href) || href.startsWith("/")) return href;
+  return `/blogs/${slug}/${href.replace(/^(\.\/)?(images\/)?/, "")}`;
+}
+
+async function renderMarkdown(markdown, slug) {
   const headings = [];
   const seen = new Map();
   const marked = new Marked({ gfm: true, async: true });
@@ -67,6 +73,19 @@ async function renderMarkdown(markdown) {
         const text = this.parser.parseInline(tokens);
         const external = /^https?:\/\//.test(href);
         return `<a href="${escapeHtml(href)}"${title ? ` title="${escapeHtml(title)}"` : ""}${external ? ' target="_blank" rel="noreferrer"' : ""}>${text}</a>`;
+      },
+      image({ href, title, text }) {
+        const titleAttr = title ? ` title="${escapeHtml(title)}"` : "";
+        return `<img src="${escapeHtml(imageSource(href, slug))}" alt="${escapeHtml(text)}"${titleAttr} loading="lazy" decoding="async">`;
+      },
+      // An image followed by an italic line in the same paragraph becomes a captioned figure.
+      paragraph({ tokens }) {
+        if (tokens[0]?.type !== "image") return false;
+        const caption = this.parser.parseInline(tokens.slice(1)).trim();
+        const image = this.parser.parseInline(tokens.slice(0, 1));
+        // The link opens the full-size diagram, which matters on narrow screens.
+        const full = escapeHtml(imageSource(tokens[0].href, slug));
+        return `<figure class="post-figure"><a href="${full}" target="_blank" rel="noreferrer" aria-label="Open full-size image">${image}</a>${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>\n`;
       },
       table(token) {
         return `<div class="table-scroll">${marked.Renderer.prototype.table.call(this, token)}</div>`;
@@ -117,7 +136,7 @@ export async function getPost(slug) {
   const posts = await getPosts();
   const index = posts.findIndex((post) => post.slug === slug);
   if (index === -1) return null;
-  const { html, headings } = await renderMarkdown(posts[index].content);
+  const { html, headings } = await renderMarkdown(posts[index].content, slug);
   // Posts are newest first, so the next index is the older post.
   return { ...posts[index], html, headings, newer: posts[index - 1] ?? null, older: posts[index + 1] ?? null };
 }

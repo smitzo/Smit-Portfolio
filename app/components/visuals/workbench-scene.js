@@ -1,15 +1,17 @@
 import * as THREE from "three";
 import { createWorkbenchFlight } from "./workbench-flight";
+import { COUNTDOWN, createWorkbenchActions } from "./workbench-actions";
 
 // Original procedural artwork. Shared geometry/materials keep the scene small.
-export function createWorkbench(host) {
+// Returns null when WebGL is unavailable, so the static drawing stays.
+export function createWorkbench(host, { onStatus = () => {} } = {}) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("webgl2", {
     alpha: true,
     antialias: true,
     preserveDrawingBuffer: true,
   });
-  if (!context) return () => {};
+  if (!context) return null;
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -21,7 +23,7 @@ export function createWorkbench(host) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.3;
@@ -33,7 +35,8 @@ export function createWorkbench(host) {
   camera.lookAt(0, 1.35, 0);
   const world = new THREE.Group();
   scene.add(world);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x9fae9d, 2.5));
+  const sky = new THREE.HemisphereLight(0xffffff, 0x9fae9d, 2.5);
+  scene.add(sky);
   const sun = new THREE.DirectionalLight(0xfff7e8, 4);
   sun.position.set(-3, 9, 6);
   sun.castShadow = true;
@@ -47,6 +50,7 @@ export function createWorkbench(host) {
   const materials = new Map();
   const pieces = [];
   let buildStage = 0;
+  let part = null; // Which clickable part the next blocks belong to.
   function material(color, roughness = 0.65) {
     const key = `${color}:${roughness}`;
     if (!materials.has(key))
@@ -62,6 +66,7 @@ export function createWorkbench(host) {
     mesh.scale.set(sx, sy, sz);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
+    mesh.userData.part = part;
     world.add(mesh);
     const group = new THREE.Group();
     if (studs) {
@@ -74,7 +79,7 @@ export function createWorkbench(host) {
       group.position.copy(mesh.position);
       world.add(group);
     }
-    pieces.push({ mesh, group, x, y, z, sx, sy, sz,
+    pieces.push({ mesh, group, part, x, y, z, sx, sy, sz,
       delay: buildStage + y * 0.055 + (x + 2.6) * 0.06,
       turn: pieces.length % 2 ? 0.18 : -0.18 });
     return mesh;
@@ -151,6 +156,7 @@ export function createWorkbench(host) {
       block(x, 2.079, z, 0.15, 0.035, 0.105, 0xd7dfce);
   // Three-stack server and storage cluster.
   buildStage = 1.17;
+  part = "crash";
   const serverLights = [];
   for (let i = 0; i < 3; i++) {
     block(
@@ -170,6 +176,7 @@ export function createWorkbench(host) {
   }
   // Programmer: block-built chair, body, arms, head and dark hair.
   buildStage = 1.42;
+  part = "wave";
   block(-0.45, 0.8, 1.28, 0.78, 0.16, 0.62, deep);
   block(-0.45, 0.47, 1.28, 0.16, 0.65, 0.16, metal);
   block(-0.45, 1.33, 1.57, 0.82, 1.02, 0.14, deep);
@@ -183,16 +190,71 @@ export function createWorkbench(host) {
     block(x, 1.6, 0.91, 0.22, 0.43, 0.25, 0x5a7761);
     typingHands.push(block(x, 1.77, 0.64, 0.22, 0.2, 0.48, 0xd7b69b));
   }
-  block(-0.45, 2.08, 1.11, 0.55, 0.58, 0.51, 0xd7b69b);
-  block(-0.45, 2.4, 1.12, 0.61, 0.19, 0.56, deep);
-  block(-0.45, 2.2, 1.39, 0.61, 0.3, 0.1, deep);
+  const headParts = [
+    block(-0.45, 2.08, 1.11, 0.55, 0.58, 0.51, 0xd7b69b),
+    block(-0.45, 2.4, 1.12, 0.61, 0.19, 0.56, deep),
+    block(-0.45, 2.2, 1.39, 0.61, 0.3, 0.1, deep),
+    // The face is seen when the chair turns round.
+    block(-0.58, 2.13, 0.85, 0.07, 0.1, 0.02, deep),
+    block(-0.32, 2.13, 0.85, 0.07, 0.1, 0.02, deep),
+    block(-0.45, 1.93, 0.85, 0.2, 0.045, 0.02, 0x8a4b3c),
+    block(-0.58, 1.965, 0.85, 0.06, 0.045, 0.02, 0x8a4b3c),
+    block(-0.32, 1.965, 0.85, 0.06, 0.045, 0.02, 0x8a4b3c),
+  ];
+  part = null;
   // A pair of simple connected data blocks, built up on the left.
   block(-2.05, 2.12, -0.75, 0.3, 0.3, 0.3, green, true);
   block(-1.98, 2.13, 0.03, 0.42, 0.32, 0.42, 0xa7b6a0, true);
   block(-1.98, 2.33, 0.03, 0.54, 0.04, 0.54, 0x43756a);
   block(1.7, 2.98, -0.72, 0.56, 0.04, 0.56, 0x43756a);
+  // Desk lamp, lit in the dark theme.
+  block(-2.1, 2.0, 0.66, 0.3, 0.07, 0.26, deep);
+  block(-2.1, 2.3, 0.66, 0.06, 0.56, 0.06, metal);
+  block(-1.98, 2.6, 0.66, 0.36, 0.1, 0.26, deep);
+  const bulb = block(-1.95, 2.54, 0.66, 0.22, 0.04, 0.18, 0xfff0c9);
+  bulb.material = new THREE.MeshStandardMaterial({ color: 0xfff0c9, emissive: 0xffc46b, emissiveIntensity: 0 });
+  bulb.castShadow = false;
   const flight = createWorkbenchFlight(world, cube, material);
   const bootTime = 2.8;
+
+  // The swivel chair and the head turn about their own centres. The inner groups cancel the
+  // pivot offset, so blocks inside them keep the world coordinates used above.
+  function pivot(parent, x, z, meshes) {
+    const outer = new THREE.Group();
+    const inner = new THREE.Group();
+    outer.position.set(x, 0, z);
+    inner.position.set(-x, 0, -z);
+    outer.add(inner);
+    parent.add(outer);
+    if (meshes.length) inner.add(...meshes);
+    return { outer, inner };
+  }
+  const body = pieces.filter((piece) => piece.part === "wave").map((piece) => piece.mesh);
+  const chair = pivot(world, -0.45, 1.22, body.filter((mesh) => !headParts.includes(mesh)));
+  const head = pivot(chair.inner, -0.45, 1.11, headParts);
+  const actions = createWorkbenchActions({
+    world, cube, material, onStatus,
+    server: { pieces: pieces.filter((piece) => piece.part === "crash"), lights: serverLights },
+    person: { root: chair.outer, rootZ: 1.22, head: head.outer, hands: typingHands, handX: [-0.91, 0.02] },
+  });
+
+  // Dark theme: the room dims, and the monitor and lamp light the desk.
+  const monitorLight = new THREE.PointLight(0x6dffb0, 0, 5, 1.6);
+  monitorLight.position.set(-0.55, 2.65, 0.35);
+  const lampLight = new THREE.PointLight(0xffb45e, 0, 4, 1.6);
+  lampLight.position.set(-1.9, 2.42, 0.7);
+  world.add(monitorLight, lampLight);
+  let night = false;
+  function applyTheme() {
+    night = document.documentElement.dataset.theme === "dark";
+    sky.intensity = night ? 1.25 : 2.5;
+    sun.intensity = night ? 1.9 : 4;
+    monitorLight.intensity = night ? 5 : 0;
+    lampLight.intensity = night ? 7 : 0;
+    bulb.material.emissiveIntensity = night ? 2.2 : 0;
+    screen.material.emissiveIntensity = night ? 0.6 : 0.2;
+  }
+  applyTheme();
 
   // One line mesh describes the parts at their final positions while the solid bricks arrive.
   const unitEdges = new THREE.EdgesGeometry(cube);
@@ -250,7 +312,7 @@ export function createWorkbench(host) {
   let visible = true;
   let disposed = false;
   let contextAvailable = true;
-  let start = performance.now();
+  const start = performance.now();
   const pointer = { x: 0, y: 0 };
   let currentX = 0,
     currentY = 0;
@@ -259,6 +321,10 @@ export function createWorkbench(host) {
   let cameraRise = 0;
   let scrollOffset = 0;
   let scrollDirty = true;
+  let clock = 0.4; // Drives typing and flights; pauses while the programmer is busy elsewhere.
+  let flying = false;
+  let greeted = false;
+  let queued = null;
   function resize() {
     const width = host.clientWidth,
       height = host.clientHeight;
@@ -275,11 +341,12 @@ export function createWorkbench(host) {
   function render(time) {
     frame = 0;
     if (disposed || !contextAvailable || !visible || document.hidden) return;
-    const fps = time - start < 8200 ? 60 : 30;
+    const fps = time - start < 8200 || actions.active || flying ? 60 : 30;
     if (!reduced && time - lastFrame < 1000 / fps) {
       frame = requestAnimationFrame(render);
       return;
     }
+    const dt = Math.min(0.05, Math.max(0, (time - lastFrame) / 1000));
     lastFrame = time;
     const elapsed = (time - start) / 1000;
     if (scrollDirty) {
@@ -290,7 +357,12 @@ export function createWorkbench(host) {
       );
       scrollDirty = false;
     }
-    const activity = flight.update(elapsed - bootTime, reduced);
+    const built = !reduced && elapsed >= bootTime;
+    if (built && !greeted) {
+      greeted = true;
+      if (queued) run(queued);
+      else actions.start("wave", true);
+    }
     blueprint.visible = !reduced && elapsed < bootTime;
     blueprint.material.opacity = 0.5 * (1 - THREE.MathUtils.smoothstep(elapsed, 1.1, bootTime));
     if (!assembled || blueprint.visible) {
@@ -317,20 +389,27 @@ export function createWorkbench(host) {
       }
       assembled = !blueprint.visible;
     }
-    if (elapsed >= bootTime || reduced) {
+    const act = built ? actions.update(dt, time, flying, flight.position) : null;
+    if (act && !act.hold) clock += dt;
+    const activity = flight.update(reduced || built ? clock : -1, reduced, act?.busyScreen);
+    flying = activity.flying;
+    const glow = act?.screenGlow ?? null;
+    screen.material.emissive.setHex(glow ?? 0x215d3a);
+    monitorLight.color.setHex(glow ?? 0x6dffb0);
+    if (built || reduced) {
       const typing = activity.cycle / 0.35;
       const row = Math.min(4, Math.floor(typing));
       codeLines.forEach((line, index) => {
-        line.visible = lineMarkers[index].visible = !activity.showSprite;
+        line.visible = lineMarkers[index].visible = !activity.showSprite && !act?.busyScreen;
         const width = Math.min(1, Math.max(0.025, typing - index));
         line.scale.x = codeWidths[index] * width;
         line.position.x = codeCenters[index] - codeWidths[index] * (1 - width) / 2;
       });
-      cursor.visible = !activity.showSprite && Math.sin(time * 0.008) > 0;
+      cursor.visible = !activity.showSprite && !act?.busyScreen && Math.sin(time * 0.008) > 0;
       cursor.position.set(codeCenters[row] - codeWidths[row] / 2 + codeLines[row].scale.x + 0.05, 3.3 - row * 0.17, -0.71);
       typingHands.forEach((hand, i) => {
-        const stroke = !reduced && typing < 5 ? Math.sin(time * 0.018 + i * Math.PI) * 0.045 : 0;
-        hand.position.y = 1.77 + stroke;
+        const stroke = !reduced && typing < 5 && !act?.hold ? Math.sin(time * 0.018 + i * Math.PI) * 0.045 : 0;
+        hand.userData.stroke = 1.77 + stroke; // Applied with the pose in workbench-actions.
       });
     }
     circuitLine.visible = reduced || elapsed >= bootTime;
@@ -342,6 +421,7 @@ export function createWorkbench(host) {
     });
     serverLights.forEach((light, index) => {
       const received = Math.max(0, 1 - Math.abs(activity.cycle - 2.12 - index * 0.12) * 3);
+      if (act?.name === "crash") return;
       light.material.emissiveIntensity = reduced ? 0.4 : 0.3 + received * 2.5;
     });
     const boot = (elapsed - bootTime) / 0.9;
@@ -357,6 +437,9 @@ export function createWorkbench(host) {
       : -0.08 + currentX * 0.12 + scrollOffset * 0.18;
     world.rotation.x = reduced ? 0 : currentY * 0.04;
     world.position.y = reduced ? 0 : -scrollOffset * 0.18;
+    const shake = act?.shake ?? 0;
+    world.position.x = shake * Math.sin(time * 0.09);
+    world.position.z = shake * Math.cos(time * 0.11);
     // Ease the framing upward during the hop and settle back onto the desk on landing.
     if (cameraRise !== activity.arc) {
       cameraRise = activity.arc;
@@ -369,17 +452,40 @@ export function createWorkbench(host) {
     host.dataset.scene = "ready";
     host.dataset.motion = reduced
       ? "reduced"
-      : elapsed < bootTime ? "assembling" : activity.flying ? "flying" : "idle";
+      : elapsed < bootTime ? "assembling" : act?.name ?? (activity.flying ? "flying" : "idle");
     if (!reduced) frame = requestAnimationFrame(render);
   }
   function schedule() {
     if (!frame && !disposed && visible) frame = requestAnimationFrame(render);
+  }
+  const raycaster = new THREE.Raycaster();
+  const ray = new THREE.Vector2();
+  const targets = [...pieces.map((piece) => piece.mesh), ...flight.meshes];
+  function partAt(event) {
+    const rect = host.getBoundingClientRect();
+    ray.set(((event.clientX - rect.left) / rect.width) * 2 - 1, 1 - ((event.clientY - rect.top) / rect.height) * 2);
+    raycaster.setFromCamera(ray, camera);
+    return raycaster.intersectObjects(targets, false)[0]?.object.userData.part ?? null;
+  }
+  function run(name) {
+    if (reduced || disposed) return;
+    if (!greeted) {
+      queued = name;
+      return;
+    }
+    if (actions.run(name, flying) && name === "launch") {
+      // Jump to the countdown of this cycle, or of the next one once the rocket has landed.
+      const cycle = clock % flight.cycleSeconds;
+      clock += (cycle < flight.ignition ? 0 : flight.cycleSeconds) - cycle + flight.ignition - COUNTDOWN;
+    }
+    schedule();
   }
   function pointerMove(event) {
     if (reduced || event.pointerType === "touch") return;
     const rect = host.getBoundingClientRect();
     pointer.x = (event.clientX - rect.left) / rect.width - 0.5;
     pointer.y = (event.clientY - rect.top) / rect.height - 0.5;
+    host.style.cursor = partAt(event) ? "pointer" : "";
     schedule();
   }
   function pointerLeave() {
@@ -387,20 +493,13 @@ export function createWorkbench(host) {
     pointer.y = 0;
     schedule();
   }
-  function replay() {
-    if (reduced) return;
-    start = performance.now();
-    host.dataset.motion = "assembling";
-    schedule();
-  }
-  function pointerEnter(event) {
-    if (event.pointerType !== "touch") replay();
-  }
-  function pointerDown(event) {
-    if (event.pointerType === "touch") replay();
+  function click(event) {
+    const name = reduced ? null : partAt(event);
+    if (name) run(name);
   }
   function motionChange() {
     reduced = motion.matches;
+    host.style.cursor = "";
     schedule();
   }
   function scroll() {
@@ -438,9 +537,12 @@ export function createWorkbench(host) {
   intersectionObserver.observe(host);
   host.addEventListener("pointermove", pointerMove);
   host.addEventListener("pointerleave", pointerLeave);
-  host.addEventListener("pointerenter", pointerEnter);
-  host.addEventListener("pointerdown", pointerDown);
-  host.addEventListener("focus", replay);
+  host.addEventListener("click", click);
+  const themeObserver = new MutationObserver(() => {
+    applyTheme();
+    schedule();
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   canvas.addEventListener("webglcontextlost", contextLost);
   canvas.addEventListener("webglcontextrestored", contextRestored);
   motion.addEventListener("change", motionChange);
@@ -448,16 +550,16 @@ export function createWorkbench(host) {
   document.addEventListener("visibilitychange", visibilityChange);
   resize();
   schedule();
-  return () => {
+  function dispose() {
     disposed = true;
     cancelAnimationFrame(frame);
     resizeObserver.disconnect();
     intersectionObserver.disconnect();
     host.removeEventListener("pointermove", pointerMove);
     host.removeEventListener("pointerleave", pointerLeave);
-    host.removeEventListener("pointerenter", pointerEnter);
-    host.removeEventListener("pointerdown", pointerDown);
-    host.removeEventListener("focus", replay);
+    host.removeEventListener("click", click);
+    host.style.cursor = "";
+    themeObserver.disconnect();
     canvas.removeEventListener("webglcontextlost", contextLost);
     canvas.removeEventListener("webglcontextrestored", contextRestored);
     motion.removeEventListener("change", motionChange);
@@ -471,7 +573,9 @@ export function createWorkbench(host) {
     for (const value of materials.values()) value.dispose();
     serverLights.forEach((light) => light.material.dispose());
     screen.material.dispose();
+    bulb.material.dispose();
     flight.dispose();
+    actions.dispose();
     blueprint.geometry.dispose();
     blueprint.material.dispose();
     circuitGeometry.dispose();
@@ -484,5 +588,6 @@ export function createWorkbench(host) {
     canvas.remove();
     delete host.dataset.scene;
     delete host.dataset.motion;
-  };
+  }
+  return { run, dispose };
 }
